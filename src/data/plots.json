@@ -1,0 +1,1558 @@
+{
+ "image": "/media/plans/masterplan-site.webp",
+ "width": 1880,
+ "height": 510,
+ "generated": true,
+ "plots": [
+  {
+   "id": "A1",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     17.663,
+     19.044
+    ],
+    [
+     19.98,
+     19.044
+    ],
+    [
+     19.98,
+     39.78
+    ],
+    [
+     17.663,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "A2",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     20.2,
+     19.044
+    ],
+    [
+     22.517,
+     19.044
+    ],
+    [
+     22.517,
+     39.78
+    ],
+    [
+     20.2,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "A3",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     22.737,
+     19.044
+    ],
+    [
+     25.054,
+     19.044
+    ],
+    [
+     25.054,
+     39.78
+    ],
+    [
+     22.737,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "A4",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     25.274,
+     19.044
+    ],
+    [
+     27.591,
+     19.044
+    ],
+    [
+     27.591,
+     39.78
+    ],
+    [
+     25.274,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "A5",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     27.81,
+     19.044
+    ],
+    [
+     30.127,
+     19.044
+    ],
+    [
+     30.127,
+     39.78
+    ],
+    [
+     27.81,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "A6",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     30.347,
+     19.044
+    ],
+    [
+     32.664,
+     19.044
+    ],
+    [
+     32.664,
+     39.78
+    ],
+    [
+     30.347,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "A7",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     32.884,
+     19.044
+    ],
+    [
+     35.201,
+     19.044
+    ],
+    [
+     35.201,
+     39.78
+    ],
+    [
+     32.884,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "A8",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     35.421,
+     19.044
+    ],
+    [
+     37.738,
+     19.044
+    ],
+    [
+     37.738,
+     39.78
+    ],
+    [
+     35.421,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "A9",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     37.958,
+     19.044
+    ],
+    [
+     40.275,
+     19.044
+    ],
+    [
+     40.275,
+     39.78
+    ],
+    [
+     37.958,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "A10",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     40.494,
+     19.044
+    ],
+    [
+     42.812,
+     19.044
+    ],
+    [
+     42.812,
+     39.78
+    ],
+    [
+     40.494,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "A11",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     43.031,
+     19.044
+    ],
+    [
+     45.348,
+     19.044
+    ],
+    [
+     45.348,
+     39.78
+    ],
+    [
+     43.031,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "A12",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     45.568,
+     19.044
+    ],
+    [
+     47.885,
+     19.044
+    ],
+    [
+     47.885,
+     39.78
+    ],
+    [
+     45.568,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "A12A",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     48.105,
+     19.044
+    ],
+    [
+     50.422,
+     19.044
+    ],
+    [
+     50.422,
+     39.78
+    ],
+    [
+     48.105,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "B1",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     22.666,
+     67.279
+    ],
+    [
+     24.983,
+     67.279
+    ],
+    [
+     24.983,
+     88.015
+    ],
+    [
+     22.666,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "B2",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     25.21,
+     67.279
+    ],
+    [
+     27.527,
+     67.279
+    ],
+    [
+     27.527,
+     88.015
+    ],
+    [
+     25.21,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "B3",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     27.753,
+     67.279
+    ],
+    [
+     30.071,
+     67.279
+    ],
+    [
+     30.071,
+     88.015
+    ],
+    [
+     27.753,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "B4",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     30.297,
+     67.279
+    ],
+    [
+     32.614,
+     67.279
+    ],
+    [
+     32.614,
+     88.015
+    ],
+    [
+     30.297,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "B5",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     32.84,
+     67.279
+    ],
+    [
+     35.158,
+     67.279
+    ],
+    [
+     35.158,
+     88.015
+    ],
+    [
+     32.84,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "B6",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     35.384,
+     67.279
+    ],
+    [
+     37.701,
+     67.279
+    ],
+    [
+     37.701,
+     88.015
+    ],
+    [
+     35.384,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "B7",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     37.928,
+     67.279
+    ],
+    [
+     40.245,
+     67.279
+    ],
+    [
+     40.245,
+     88.015
+    ],
+    [
+     37.928,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "B8",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     40.471,
+     67.279
+    ],
+    [
+     42.788,
+     67.279
+    ],
+    [
+     42.788,
+     88.015
+    ],
+    [
+     40.471,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "B9",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     43.015,
+     67.279
+    ],
+    [
+     45.332,
+     67.279
+    ],
+    [
+     45.332,
+     88.015
+    ],
+    [
+     43.015,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "B10",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     45.558,
+     67.279
+    ],
+    [
+     47.875,
+     67.279
+    ],
+    [
+     47.875,
+     88.015
+    ],
+    [
+     45.558,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "B11",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     48.102,
+     67.279
+    ],
+    [
+     50.419,
+     67.279
+    ],
+    [
+     50.419,
+     88.015
+    ],
+    [
+     48.102,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "E1",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     57.769,
+     19.044
+    ],
+    [
+     60.087,
+     19.044
+    ],
+    [
+     60.087,
+     39.78
+    ],
+    [
+     57.769,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "E2",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     60.306,
+     19.044
+    ],
+    [
+     62.623,
+     19.044
+    ],
+    [
+     62.623,
+     39.78
+    ],
+    [
+     60.306,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "E3",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     62.843,
+     19.044
+    ],
+    [
+     65.16,
+     19.044
+    ],
+    [
+     65.16,
+     39.78
+    ],
+    [
+     62.843,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "E4",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     65.38,
+     19.044
+    ],
+    [
+     67.697,
+     19.044
+    ],
+    [
+     67.697,
+     39.78
+    ],
+    [
+     65.38,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "E5",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     67.917,
+     19.044
+    ],
+    [
+     70.234,
+     19.044
+    ],
+    [
+     70.234,
+     39.78
+    ],
+    [
+     67.917,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "E6",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     70.454,
+     19.044
+    ],
+    [
+     72.771,
+     19.044
+    ],
+    [
+     72.771,
+     39.78
+    ],
+    [
+     70.454,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "E7",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     72.99,
+     19.044
+    ],
+    [
+     75.307,
+     19.044
+    ],
+    [
+     75.307,
+     39.78
+    ],
+    [
+     72.99,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "E8",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     75.527,
+     19.044
+    ],
+    [
+     77.844,
+     19.044
+    ],
+    [
+     77.844,
+     39.78
+    ],
+    [
+     75.527,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "E9",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     78.064,
+     19.044
+    ],
+    [
+     80.381,
+     19.044
+    ],
+    [
+     80.381,
+     39.78
+    ],
+    [
+     78.064,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "E10",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     80.601,
+     19.044
+    ],
+    [
+     82.918,
+     19.044
+    ],
+    [
+     82.918,
+     39.78
+    ],
+    [
+     80.601,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "E11",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     83.138,
+     19.044
+    ],
+    [
+     85.455,
+     19.044
+    ],
+    [
+     85.455,
+     39.78
+    ],
+    [
+     83.138,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "E12",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     85.675,
+     19.044
+    ],
+    [
+     87.992,
+     19.044
+    ],
+    [
+     87.992,
+     39.78
+    ],
+    [
+     85.675,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "E12A",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     88.211,
+     19.044
+    ],
+    [
+     90.528,
+     19.044
+    ],
+    [
+     90.528,
+     39.78
+    ],
+    [
+     88.211,
+     39.78
+    ]
+   ]
+  },
+  {
+   "id": "F1",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     57.769,
+     67.279
+    ],
+    [
+     60.087,
+     67.279
+    ],
+    [
+     60.087,
+     88.015
+    ],
+    [
+     57.769,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "F2",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     60.306,
+     67.279
+    ],
+    [
+     62.623,
+     67.279
+    ],
+    [
+     62.623,
+     88.015
+    ],
+    [
+     60.306,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "F3",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     62.843,
+     67.279
+    ],
+    [
+     65.16,
+     67.279
+    ],
+    [
+     65.16,
+     88.015
+    ],
+    [
+     62.843,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "F4",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     65.38,
+     67.279
+    ],
+    [
+     67.697,
+     67.279
+    ],
+    [
+     67.697,
+     88.015
+    ],
+    [
+     65.38,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "F5",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     67.917,
+     67.279
+    ],
+    [
+     70.234,
+     67.279
+    ],
+    [
+     70.234,
+     88.015
+    ],
+    [
+     67.917,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "F6",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     70.454,
+     67.279
+    ],
+    [
+     72.771,
+     67.279
+    ],
+    [
+     72.771,
+     88.015
+    ],
+    [
+     70.454,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "F7",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     72.99,
+     67.279
+    ],
+    [
+     75.307,
+     67.279
+    ],
+    [
+     75.307,
+     88.015
+    ],
+    [
+     72.99,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "F8",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     75.527,
+     67.279
+    ],
+    [
+     77.844,
+     67.279
+    ],
+    [
+     77.844,
+     88.015
+    ],
+    [
+     75.527,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "F9",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     78.064,
+     67.279
+    ],
+    [
+     80.381,
+     67.279
+    ],
+    [
+     80.381,
+     88.015
+    ],
+    [
+     78.064,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "F10",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     80.601,
+     67.279
+    ],
+    [
+     82.918,
+     67.279
+    ],
+    [
+     82.918,
+     88.015
+    ],
+    [
+     80.601,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "F11",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     83.138,
+     67.279
+    ],
+    [
+     85.455,
+     67.279
+    ],
+    [
+     85.455,
+     88.015
+    ],
+    [
+     83.138,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "F12",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     85.675,
+     67.279
+    ],
+    [
+     87.992,
+     67.279
+    ],
+    [
+     87.992,
+     88.015
+    ],
+    [
+     85.675,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "F12A",
+   "type": "bluebell",
+   "phase": "P1",
+   "facing": "East / West",
+   "status": "available",
+   "points": [
+    [
+     88.211,
+     67.279
+    ],
+    [
+     90.528,
+     67.279
+    ],
+    [
+     90.528,
+     88.015
+    ],
+    [
+     88.211,
+     88.015
+    ]
+   ]
+  },
+  {
+   "id": "C1",
+   "type": "carnation",
+   "phase": "P1",
+   "facing": "North",
+   "status": "available",
+   "points": [
+    [
+     51.271,
+     19.455
+    ],
+    [
+     55.963,
+     19.455
+    ],
+    [
+     55.963,
+     27.996
+    ],
+    [
+     51.271,
+     27.996
+    ]
+   ]
+  },
+  {
+   "id": "C2",
+   "type": "carnation",
+   "phase": "P1",
+   "facing": "North",
+   "status": "available",
+   "points": [
+    [
+     51.271,
+     29.259
+    ],
+    [
+     55.963,
+     29.259
+    ],
+    [
+     55.963,
+     37.8
+    ],
+    [
+     51.271,
+     37.8
+    ]
+   ]
+  },
+  {
+   "id": "C3",
+   "type": "carnation",
+   "phase": "P1",
+   "facing": "North",
+   "status": "available",
+   "points": [
+    [
+     51.271,
+     39.063
+    ],
+    [
+     55.963,
+     39.063
+    ],
+    [
+     55.963,
+     47.604
+    ],
+    [
+     51.271,
+     47.604
+    ]
+   ]
+  },
+  {
+   "id": "C4",
+   "type": "carnation",
+   "phase": "P1",
+   "facing": "North",
+   "status": "available",
+   "points": [
+    [
+     51.271,
+     48.867
+    ],
+    [
+     55.963,
+     48.867
+    ],
+    [
+     55.963,
+     57.408
+    ],
+    [
+     51.271,
+     57.408
+    ]
+   ]
+  },
+  {
+   "id": "D1",
+   "type": "carnation",
+   "phase": "P1",
+   "facing": "North",
+   "status": "available",
+   "points": [
+    [
+     51.271,
+     66.514
+    ],
+    [
+     55.963,
+     66.514
+    ],
+    [
+     55.963,
+     75.055
+    ],
+    [
+     51.271,
+     75.055
+    ]
+   ]
+  },
+  {
+   "id": "D2",
+   "type": "carnation",
+   "phase": "P1",
+   "facing": "North",
+   "status": "available",
+   "points": [
+    [
+     51.271,
+     76.318
+    ],
+    [
+     55.963,
+     76.318
+    ],
+    [
+     55.963,
+     84.859
+    ],
+    [
+     51.271,
+     84.859
+    ]
+   ]
+  },
+  {
+   "id": "G1",
+   "type": "carnation",
+   "phase": "P1",
+   "facing": "North",
+   "status": "available",
+   "points": [
+    [
+     91.803,
+     16.318
+    ],
+    [
+     96.495,
+     16.318
+    ],
+    [
+     96.495,
+     24.859
+    ],
+    [
+     91.803,
+     24.859
+    ]
+   ]
+  },
+  {
+   "id": "G2",
+   "type": "carnation",
+   "phase": "P1",
+   "facing": "North",
+   "status": "available",
+   "points": [
+    [
+     91.803,
+     26.121
+    ],
+    [
+     96.495,
+     26.121
+    ],
+    [
+     96.495,
+     34.663
+    ],
+    [
+     91.803,
+     34.663
+    ]
+   ]
+  },
+  {
+   "id": "G3",
+   "type": "carnation",
+   "phase": "P1",
+   "facing": "North",
+   "status": "available",
+   "points": [
+    [
+     91.803,
+     35.925
+    ],
+    [
+     96.495,
+     35.925
+    ],
+    [
+     96.495,
+     44.467
+    ],
+    [
+     91.803,
+     44.467
+    ]
+   ]
+  },
+  {
+   "id": "G4",
+   "type": "carnation",
+   "phase": "P1",
+   "facing": "North",
+   "status": "available",
+   "points": [
+    [
+     91.803,
+     45.729
+    ],
+    [
+     96.495,
+     45.729
+    ],
+    [
+     96.495,
+     54.271
+    ],
+    [
+     91.803,
+     54.271
+    ]
+   ]
+  },
+  {
+   "id": "G5",
+   "type": "carnation",
+   "phase": "P1",
+   "facing": "North",
+   "status": "available",
+   "points": [
+    [
+     91.803,
+     69.651
+    ],
+    [
+     96.495,
+     69.651
+    ],
+    [
+     96.495,
+     78.192
+    ],
+    [
+     91.803,
+     78.192
+    ]
+   ]
+  },
+  {
+   "id": "G6",
+   "type": "carnation",
+   "phase": "P1",
+   "facing": "North",
+   "status": "available",
+   "points": [
+    [
+     91.803,
+     79.455
+    ],
+    [
+     96.495,
+     79.455
+    ],
+    [
+     96.495,
+     87.996
+    ],
+    [
+     91.803,
+     87.996
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --color-cream: #faf5ee;
+  --color-paper: #fffdf9;
+  --color-ink: #1f1a17;
+  --color-muted: #6b625b;
+  --color-line: #e7ddd0;
+  --color-bloom: #d92c66;
+  --color-bloom-soft: #fde8ef;
+  --color-brick: #a8452f;
+  --color-leaf: #3d6b3a;
+  --color-bluebell: #2f8fd8;
+  --color-carnation: #f29ac0;
+  /* cinematic site: values come from project.config.json brand via CSS variables */
+  --color-f-bg: var(--f-bg, #14130f);
+  --color-f-surface: var(--f-surface, #1e1c17);
+  --color-f-text: var(--f-text, #f3ede1);
+  --color-f-muted: var(--f-muted, #a79e8b);
+  --color-f-accent: var(--f-accent, #c8a96a);
+  --color-f-floral: var(--f-floral, #d9a5a0);
+  --font-film: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #faf5ee;
+  color: #1f1a17;
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #d92c66;
+  color: #fff;
+}
+
+.display {
+  font-family: "Cormorant Garamond", ui-serif, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Labels pinned inside the 3D scene */
+.tour-tag {
+  white-space: nowrap;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: rgba(255, 253, 249, 0.94);
+  color: #1f1a17;
+  box-shadow: 0 6px 20px rgba(31, 26, 23, 0.22);
+  transition: opacity 0.45s ease;
+  position: relative;
+}
+.tour-tag::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 253, 249, 0.9);
+}
+.tour-tag--pink {
+  background: #d92c66;
+  color: #fff;
+}
+.tour-tag--blue {
+  background: #1f6fb5;
+  color: #fff;
+}
+@media (max-width: 640px) {
+  .tour-tag {
+    font-size: 0.6rem;
+    padding: 0.2rem 0.5rem;
+  }
+}
+
+@keyframes cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(260%);
+  }
+}
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  height: 40%;
+  background: #fff;
+  animation: cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue::after {
+    animation: none;
+  }
+}
+
+/* ---- cinematic site ---- */
+.film {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  background: var(--f-bg, #14130f);
+  color: var(--f-text, #f3ede1);
+}
+.film .serif {
+  font-family: "Cormorant Garamond", ui-serif, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+.film .kicker {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+.glass {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+}
+.film-grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>");
+  mix-blend-mode: overlay;
+}
+.film input[type="range"].tod {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  width: 100%;
+}
+.film input[type="range"].tod::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(90deg, #f6d9a8, #c8a96a 55%, #4b5580 78%, #141a33);
+}
+.film input[type="range"].tod::-moz-range-track {
+  height: 2px;
+  background: linear-gradient(90deg, #f6d9a8, #c8a96a 55%, #4b5580 78%, #141a33);
+}
+.film input[type="range"].tod::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -12px;
+  opacity: 0;
+}
+.film input[type="range"].tod::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  opacity: 0;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .film * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

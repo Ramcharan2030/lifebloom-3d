@@ -1,0 +1,695 @@
+{
+ "updated": "2026-12-11T18:25:34.832Z",
+ "caps": {
+  "mode": "full-auto",
+  "maxAttemptsPerAsset": 3,
+  "maxVideoClips": 20
+ },
+ "assets": [
+  {
+   "id": "01-aerial",
+   "kind": "keyframe",
+   "status": "todo",
+   "file": "public/media/scenes/01-aerial.webp",
+   "model": "nano_banana_pro (stills, with reference images)",
+   "prompt": "Photorealistic architectural visualization, contemporary Indian luxury G+2 villa, warm white facade with teak wood and natural stone accents, large glass openings, lush tropical landscaping with flowering plants, mature trees, manicured lawns, golden hour light, shot on 35mm, natural realistic light, high detail, editorial luxury real-estate photography. No people, no text, no logos, no watermarks. High drone view of a 10-acre gated villa community, rows of G+2 villas with red-brick and white facades along tree-lined internal roads, central clubhouse with pool, green parks, soft city haze on horizon",
+   "inputs": [
+    "public/media/source/community.webp",
+    "public/media/source/masterplan.webp"
+   ],
+   "attempts": 0,
+   "jobId": null,
+   "note": "interim: official render cropped to 16:9 is live until an AI keyframe is approved"
+  },
+  {
+   "id": "01-aerial-morning",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/01-aerial-morning.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: early morning around 7 AM, soft low sunlight from the left, light mist, pale blue and peach sky, cool fresh tones, long soft shadows",
+   "inputs": [
+    "public/media/scenes/01-aerial.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "01-aerial-sunset",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/01-aerial-sunset.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: golden hour around 5:30 PM, warm low sun near the horizon, orange and pink sky, long warm shadows, facade glowing warm",
+   "inputs": [
+    "public/media/scenes/01-aerial.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "01-aerial-bluehour",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/01-aerial-bluehour.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: blue hour around 6:45 PM, deep blue twilight sky, interior and garden lights just switched on, warm windows against a cool exterior",
+   "inputs": [
+    "public/media/scenes/01-aerial.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "01-aerial-night",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/01-aerial-night.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: night around 9 PM, dark sky with a few stars, all interior lights, garden lights, pathway and pool lights on, warm glowing windows, cozy luxury atmosphere",
+   "inputs": [
+    "public/media/scenes/01-aerial.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "02-villa-front",
+   "kind": "keyframe",
+   "status": "todo",
+   "file": "public/media/scenes/02-villa-front.webp",
+   "model": "nano_banana_pro (stills, with reference images)",
+   "prompt": "Photorealistic architectural visualization, contemporary Indian luxury G+2 villa, warm white facade with teak wood and natural stone accents, large glass openings, lush tropical landscaping with flowering plants, mature trees, manicured lawns, golden hour light, shot on 35mm, natural realistic light, high detail, editorial luxury real-estate photography. No people, no text, no logos, no watermarks. Eye-level front view of a single G+2 villa matching the reference: red brick ground floor, warm white upper floors, arched windows, glass balcony, teak main door, flowering bougainvillea, paved driveway",
+   "inputs": [
+    "public/media/source/hero.webp"
+   ],
+   "attempts": 0,
+   "jobId": null,
+   "note": "interim: official render cropped to 16:9 is live until an AI keyframe is approved"
+  },
+  {
+   "id": "02-villa-front-morning",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/02-villa-front-morning.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: early morning around 7 AM, soft low sunlight from the left, light mist, pale blue and peach sky, cool fresh tones, long soft shadows",
+   "inputs": [
+    "public/media/scenes/02-villa-front.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "02-villa-front-sunset",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/02-villa-front-sunset.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: golden hour around 5:30 PM, warm low sun near the horizon, orange and pink sky, long warm shadows, facade glowing warm",
+   "inputs": [
+    "public/media/scenes/02-villa-front.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "02-villa-front-bluehour",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/02-villa-front-bluehour.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: blue hour around 6:45 PM, deep blue twilight sky, interior and garden lights just switched on, warm windows against a cool exterior",
+   "inputs": [
+    "public/media/scenes/02-villa-front.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "02-villa-front-night",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/02-villa-front-night.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: night around 9 PM, dark sky with a few stars, all interior lights, garden lights, pathway and pool lights on, warm glowing windows, cozy luxury atmosphere",
+   "inputs": [
+    "public/media/scenes/02-villa-front.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "03-foyer",
+   "kind": "keyframe",
+   "status": "todo",
+   "file": "public/media/scenes/03-foyer.webp",
+   "model": "nano_banana_pro (stills, with reference images)",
+   "prompt": "Photorealistic architectural visualization, contemporary Indian luxury G+2 villa, warm white facade with teak wood and natural stone accents, large glass openings, lush tropical landscaping with flowering plants, mature trees, manicured lawns, golden hour light, shot on 35mm, natural realistic light, high detail, editorial luxury real-estate photography. No people, no text, no logos, no watermarks. Interior entrance foyer, double-height, the teak main door open behind the camera's view, warm ambient lighting",
+   "inputs": [
+    "public/media/scenes/02-villa-front.webp (style anchor)"
+   ],
+   "attempts": 0,
+   "jobId": null,
+   "note": "placeholder gradient is live"
+  },
+  {
+   "id": "04-living",
+   "kind": "keyframe",
+   "status": "todo",
+   "file": "public/media/scenes/04-living.webp",
+   "model": "nano_banana_pro (stills, with reference images)",
+   "prompt": "Photorealistic architectural visualization, contemporary Indian luxury G+2 villa, warm white facade with teak wood and natural stone accents, large glass openings, lush tropical landscaping with flowering plants, mature trees, manicured lawns, golden hour light, shot on 35mm, natural realistic light, high detail, editorial luxury real-estate photography. No people, no text, no logos, no watermarks. Ground-floor living and dining, imported white marble floor, floor-to-ceiling glass sliding doors opening to a private backyard",
+   "inputs": [
+    "public/media/scenes/02-villa-front.webp (style anchor)"
+   ],
+   "attempts": 0,
+   "jobId": null,
+   "note": "placeholder gradient is live"
+  },
+  {
+   "id": "04-living-morning",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/04-living-morning.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: early morning around 7 AM, soft low sunlight from the left, light mist, pale blue and peach sky, cool fresh tones, long soft shadows",
+   "inputs": [
+    "public/media/scenes/04-living.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "04-living-sunset",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/04-living-sunset.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: golden hour around 5:30 PM, warm low sun near the horizon, orange and pink sky, long warm shadows, facade glowing warm",
+   "inputs": [
+    "public/media/scenes/04-living.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "04-living-bluehour",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/04-living-bluehour.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: blue hour around 6:45 PM, deep blue twilight sky, interior and garden lights just switched on, warm windows against a cool exterior",
+   "inputs": [
+    "public/media/scenes/04-living.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "04-living-night",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/04-living-night.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: night around 9 PM, dark sky with a few stars, all interior lights, garden lights, pathway and pool lights on, warm glowing windows, cozy luxury atmosphere",
+   "inputs": [
+    "public/media/scenes/04-living.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "05-backyard",
+   "kind": "keyframe",
+   "status": "todo",
+   "file": "public/media/scenes/05-backyard.webp",
+   "model": "nano_banana_pro (stills, with reference images)",
+   "prompt": "Photorealistic architectural visualization, contemporary Indian luxury G+2 villa, warm white facade with teak wood and natural stone accents, large glass openings, lush tropical landscaping with flowering plants, mature trees, manicured lawns, golden hour light, shot on 35mm, natural realistic light, high detail, editorial luxury real-estate photography. No people, no text, no logos, no watermarks. Private backyard lawn with timber deck seating, seen from just outside the living-room glass doors, villa facade behind",
+   "inputs": [
+    "public/media/source/backyard.webp",
+    "public/media/source/hero.webp"
+   ],
+   "attempts": 0,
+   "jobId": null,
+   "note": "interim: official render cropped to 16:9 is live until an AI keyframe is approved"
+  },
+  {
+   "id": "05-backyard-morning",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/05-backyard-morning.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: early morning around 7 AM, soft low sunlight from the left, light mist, pale blue and peach sky, cool fresh tones, long soft shadows",
+   "inputs": [
+    "public/media/scenes/05-backyard.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "05-backyard-sunset",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/05-backyard-sunset.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: golden hour around 5:30 PM, warm low sun near the horizon, orange and pink sky, long warm shadows, facade glowing warm",
+   "inputs": [
+    "public/media/scenes/05-backyard.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "05-backyard-bluehour",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/05-backyard-bluehour.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: blue hour around 6:45 PM, deep blue twilight sky, interior and garden lights just switched on, warm windows against a cool exterior",
+   "inputs": [
+    "public/media/scenes/05-backyard.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "05-backyard-night",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/05-backyard-night.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: night around 9 PM, dark sky with a few stars, all interior lights, garden lights, pathway and pool lights on, warm glowing windows, cozy luxury atmosphere",
+   "inputs": [
+    "public/media/scenes/05-backyard.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "06-lift",
+   "kind": "keyframe",
+   "status": "todo",
+   "file": "public/media/scenes/06-lift.webp",
+   "model": "nano_banana_pro (stills, with reference images)",
+   "prompt": "Photorealistic architectural visualization, contemporary Indian luxury G+2 villa, warm white facade with teak wood and natural stone accents, large glass openings, lush tropical landscaping with flowering plants, mature trees, manicured lawns, golden hour light, shot on 35mm, natural realistic light, high detail, editorial luxury real-estate photography. No people, no text, no logos, no watermarks. Modern private home lift with open doors, wood and brushed-brass interior, inside a villa hallway",
+   "inputs": [
+    "public/media/scenes/02-villa-front.webp (style anchor)"
+   ],
+   "attempts": 0,
+   "jobId": null,
+   "note": "placeholder gradient is live"
+  },
+  {
+   "id": "07-bedroom",
+   "kind": "keyframe",
+   "status": "todo",
+   "file": "public/media/scenes/07-bedroom.webp",
+   "model": "nano_banana_pro (stills, with reference images)",
+   "prompt": "Photorealistic architectural visualization, contemporary Indian luxury G+2 villa, warm white facade with teak wood and natural stone accents, large glass openings, lush tropical landscaping with flowering plants, mature trees, manicured lawns, golden hour light, shot on 35mm, natural realistic light, high detail, editorial luxury real-estate photography. No people, no text, no logos, no watermarks. First-floor master bedroom with balcony doors open, laminate wood floor, calm neutral palette",
+   "inputs": [
+    "public/media/scenes/02-villa-front.webp (style anchor)"
+   ],
+   "attempts": 0,
+   "jobId": null,
+   "note": "placeholder gradient is live"
+  },
+  {
+   "id": "08-skylight",
+   "kind": "keyframe",
+   "status": "todo",
+   "file": "public/media/scenes/08-skylight.webp",
+   "model": "nano_banana_pro (stills, with reference images)",
+   "prompt": "Photorealistic architectural visualization, contemporary Indian luxury G+2 villa, warm white facade with teak wood and natural stone accents, large glass openings, lush tropical landscaping with flowering plants, mature trees, manicured lawns, golden hour light, shot on 35mm, natural realistic light, high detail, editorial luxury real-estate photography. No people, no text, no logos, no watermarks. Second-floor family lounge under a large skylight, soft daylight pouring down",
+   "inputs": [
+    "public/media/scenes/02-villa-front.webp (style anchor)"
+   ],
+   "attempts": 0,
+   "jobId": null,
+   "note": "placeholder gradient is live"
+  },
+  {
+   "id": "09-skydeck",
+   "kind": "keyframe",
+   "status": "todo",
+   "file": "public/media/scenes/09-skydeck.webp",
+   "model": "nano_banana_pro (stills, with reference images)",
+   "prompt": "Photorealistic architectural visualization, contemporary Indian luxury G+2 villa, warm white facade with teak wood and natural stone accents, large glass openings, lush tropical landscaping with flowering plants, mature trees, manicured lawns, golden hour light, shot on 35mm, natural realistic light, high detail, editorial luxury real-estate photography. No people, no text, no logos, no watermarks. Rooftop terrace skydeck with lounge seating under a timber pergola, planters and lanterns, glass railing, view over neighbouring villa rooftops and trees",
+   "inputs": [
+    "public/media/source/skydeck.webp"
+   ],
+   "attempts": 0,
+   "jobId": null,
+   "note": "interim: official render cropped to 16:9 is live until an AI keyframe is approved"
+  },
+  {
+   "id": "09-skydeck-morning",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/09-skydeck-morning.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: early morning around 7 AM, soft low sunlight from the left, light mist, pale blue and peach sky, cool fresh tones, long soft shadows",
+   "inputs": [
+    "public/media/scenes/09-skydeck.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "09-skydeck-sunset",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/09-skydeck-sunset.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: golden hour around 5:30 PM, warm low sun near the horizon, orange and pink sky, long warm shadows, facade glowing warm",
+   "inputs": [
+    "public/media/scenes/09-skydeck.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "09-skydeck-bluehour",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/09-skydeck-bluehour.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: blue hour around 6:45 PM, deep blue twilight sky, interior and garden lights just switched on, warm windows against a cool exterior",
+   "inputs": [
+    "public/media/scenes/09-skydeck.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "09-skydeck-night",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/09-skydeck-night.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: night around 9 PM, dark sky with a few stars, all interior lights, garden lights, pathway and pool lights on, warm glowing windows, cozy luxury atmosphere",
+   "inputs": [
+    "public/media/scenes/09-skydeck.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "10-clubhouse",
+   "kind": "keyframe",
+   "status": "todo",
+   "file": "public/media/scenes/10-clubhouse.webp",
+   "model": "nano_banana_pro (stills, with reference images)",
+   "prompt": "Photorealistic architectural visualization, contemporary Indian luxury G+2 villa, warm white facade with teak wood and natural stone accents, large glass openings, lush tropical landscaping with flowering plants, mature trees, manicured lawns, golden hour light, shot on 35mm, natural realistic light, high detail, editorial luxury real-estate photography. No people, no text, no logos, no watermarks. Clubhouse building exterior matching the reference: white and timber facade with a round tower, brick arches, swimming pool beside it, landscaped garden",
+   "inputs": [
+    "public/media/source/clubhouse.webp"
+   ],
+   "attempts": 0,
+   "jobId": null,
+   "note": "interim: official render cropped to 16:9 is live until an AI keyframe is approved"
+  },
+  {
+   "id": "10-clubhouse-morning",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/10-clubhouse-morning.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: early morning around 7 AM, soft low sunlight from the left, light mist, pale blue and peach sky, cool fresh tones, long soft shadows",
+   "inputs": [
+    "public/media/scenes/10-clubhouse.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "10-clubhouse-sunset",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/10-clubhouse-sunset.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: golden hour around 5:30 PM, warm low sun near the horizon, orange and pink sky, long warm shadows, facade glowing warm",
+   "inputs": [
+    "public/media/scenes/10-clubhouse.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "10-clubhouse-bluehour",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/10-clubhouse-bluehour.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: blue hour around 6:45 PM, deep blue twilight sky, interior and garden lights just switched on, warm windows against a cool exterior",
+   "inputs": [
+    "public/media/scenes/10-clubhouse.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "10-clubhouse-night",
+   "kind": "variant",
+   "status": "todo",
+   "file": "public/media/scenes/10-clubhouse-night.webp",
+   "model": "image edit (same keyframe as input)",
+   "prompt": "Keep the exact same camera angle, framing, composition, architecture, furniture, materials and landscaping. Do not add or remove any objects. Change ONLY the lighting, sky and light sources to: night around 9 PM, dark sky with a few stars, all interior lights, garden lights, pathway and pool lights on, warm glowing windows, cozy luxury atmosphere",
+   "inputs": [
+    "public/media/scenes/10-clubhouse.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "clip-01-02",
+   "kind": "transition",
+   "status": "todo",
+   "file": "media/raw/01-02.mp4",
+   "model": "seedance_2_5 omni_reference (start_image + end_image), 1080p, 5s, no audio",
+   "prompt": "Smooth continuous cinematic camera move, constant slow speed, no cuts, completely stable architecture, no warping or morphing, no people, no text. Drone descends from the high aerial view and glides down along the internal road, settling at eye level in front of the villa",
+   "inputs": [
+    "public/media/scenes/01-aerial.webp",
+    "public/media/scenes/02-villa-front.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "clip-02-01",
+   "kind": "transition",
+   "status": "todo",
+   "file": "media/raw/02-01.mp4",
+   "model": "seedance_2_5 omni_reference (start_image + end_image), 1080p, 5s, no audio",
+   "prompt": "Smooth continuous cinematic camera move, constant slow speed, no cuts, completely stable architecture, no warping or morphing, no people, no text. Camera rises smoothly from the villa front up into a high aerial view of the community",
+   "inputs": [
+    "public/media/scenes/02-villa-front.webp",
+    "public/media/scenes/01-aerial.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "clip-02-03",
+   "kind": "transition",
+   "status": "todo",
+   "file": "media/raw/02-03.mp4",
+   "model": "seedance_2_5 omni_reference (start_image + end_image), 1080p, 5s, no audio",
+   "prompt": "Smooth continuous cinematic camera move, constant slow speed, no cuts, completely stable architecture, no warping or morphing, no people, no text. Slow dolly forward toward the main door, the door swings open, camera passes into the foyer",
+   "inputs": [
+    "public/media/scenes/02-villa-front.webp",
+    "public/media/scenes/03-foyer.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "clip-03-04",
+   "kind": "transition",
+   "status": "todo",
+   "file": "media/raw/03-04.mp4",
+   "model": "seedance_2_5 omni_reference (start_image + end_image), 1080p, 5s, no audio",
+   "prompt": "Smooth continuous cinematic camera move, constant slow speed, no cuts, completely stable architecture, no warping or morphing, no people, no text. Steady walk forward from the foyer into the living and dining space",
+   "inputs": [
+    "public/media/scenes/03-foyer.webp",
+    "public/media/scenes/04-living.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "clip-04-05",
+   "kind": "transition",
+   "status": "todo",
+   "file": "media/raw/04-05.mp4",
+   "model": "seedance_2_5 omni_reference (start_image + end_image), 1080p, 5s, no audio",
+   "prompt": "Smooth continuous cinematic camera move, constant slow speed, no cuts, completely stable architecture, no warping or morphing, no people, no text. Glide forward through the open glass doors out onto the backyard lawn",
+   "inputs": [
+    "public/media/scenes/04-living.webp",
+    "public/media/scenes/05-backyard.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "clip-04-06",
+   "kind": "transition",
+   "status": "todo",
+   "file": "media/raw/04-06.mp4",
+   "model": "seedance_2_5 omni_reference (start_image + end_image), 1080p, 5s, no audio",
+   "prompt": "Smooth continuous cinematic camera move, constant slow speed, no cuts, completely stable architecture, no warping or morphing, no people, no text. Smooth turn and push in toward the private lift, the doors open",
+   "inputs": [
+    "public/media/scenes/04-living.webp",
+    "public/media/scenes/06-lift.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "clip-06-07",
+   "kind": "transition",
+   "status": "todo",
+   "file": "media/raw/06-07.mp4",
+   "model": "seedance_2_5 omni_reference (start_image + end_image), 1080p, 5s, no audio",
+   "prompt": "Smooth continuous cinematic camera move, constant slow speed, no cuts, completely stable architecture, no warping or morphing, no people, no text. Lift doors close, a gentle sense of rising, the doors open onto the first-floor bedroom",
+   "inputs": [
+    "public/media/scenes/06-lift.webp",
+    "public/media/scenes/07-bedroom.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "clip-06-08",
+   "kind": "transition",
+   "status": "todo",
+   "file": "media/raw/06-08.mp4",
+   "model": "seedance_2_5 omni_reference (start_image + end_image), 1080p, 5s, no audio",
+   "prompt": "Smooth continuous cinematic camera move, constant slow speed, no cuts, completely stable architecture, no warping or morphing, no people, no text. Lift doors close, a gentle rise, the doors open onto the second-floor skylight lounge",
+   "inputs": [
+    "public/media/scenes/06-lift.webp",
+    "public/media/scenes/08-skylight.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "clip-08-09",
+   "kind": "transition",
+   "status": "todo",
+   "file": "media/raw/08-09.mp4",
+   "model": "seedance_2_5 omni_reference (start_image + end_image), 1080p, 5s, no audio",
+   "prompt": "Smooth continuous cinematic camera move, constant slow speed, no cuts, completely stable architecture, no warping or morphing, no people, no text. Camera tilts up toward the skylight then rises and moves out onto the rooftop skydeck",
+   "inputs": [
+    "public/media/scenes/08-skylight.webp",
+    "public/media/scenes/09-skydeck.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "clip-01-10",
+   "kind": "transition",
+   "status": "todo",
+   "file": "media/raw/01-10.mp4",
+   "model": "seedance_2_5 omni_reference (start_image + end_image), 1080p, 5s, no audio",
+   "prompt": "Smooth continuous cinematic camera move, constant slow speed, no cuts, completely stable architecture, no warping or morphing, no people, no text. Drone flies low over the villa rooftops toward the clubhouse and its pool",
+   "inputs": [
+    "public/media/scenes/01-aerial.webp",
+    "public/media/scenes/10-clubhouse.webp"
+   ],
+   "attempts": 0,
+   "jobId": null
+  },
+  {
+   "id": "source-community",
+   "kind": "source",
+   "status": "approved",
+   "file": "public/media/source/community.webp",
+   "source": "https://nvtvillassarjapur.com/nvt-codename-a-life-in-bloom/"
+  },
+  {
+   "id": "source-hero",
+   "kind": "source",
+   "status": "approved",
+   "file": "public/media/source/hero.webp",
+   "source": "https://nvtvillassarjapur.com/nvt-codename-a-life-in-bloom/"
+  },
+  {
+   "id": "source-backyard",
+   "kind": "source",
+   "status": "approved",
+   "file": "public/media/source/backyard.webp",
+   "source": "https://nvtvillassarjapur.com/nvt-codename-a-life-in-bloom/"
+  },
+  {
+   "id": "source-skydeck",
+   "kind": "source",
+   "status": "approved",
+   "file": "public/media/source/skydeck.webp",
+   "source": "https://nvtvillassarjapur.com/nvt-codename-a-life-in-bloom/"
+  },
+  {
+   "id": "source-clubhouse",
+   "kind": "source",
+   "status": "approved",
+   "file": "public/media/source/clubhouse.webp",
+   "source": "https://nvtvillassarjapur.com/nvt-codename-a-life-in-bloom/"
+  },
+  {
+   "id": "source-floral",
+   "kind": "source",
+   "status": "approved",
+   "file": "public/media/source/floral.webp",
+   "source": "https://nvtvillassarjapur.com/nvt-codename-a-life-in-bloom/"
+  },
+  {
+   "id": "source-masterplan",
+   "kind": "source",
+   "status": "approved",
+   "file": "public/media/source/masterplan.webp",
+   "source": "https://nvtvillassarjapur.com/nvt-codename-a-life-in-bloom/"
+  },
+  {
+   "id": "source-plan-carnation",
+   "kind": "source",
+   "status": "approved",
+   "file": "public/media/source/plan-carnation.webp",
+   "source": "https://nvtvillassarjapur.com/nvt-codename-a-life-in-bloom/"
+  },
+  {
+   "id": "source-plan-bluebell",
+   "kind": "source",
+   "status": "approved",
+   "file": "public/media/source/plan-bluebell.webp",
+   "source": "https://nvtvillassarjapur.com/nvt-codename-a-life-in-bloom/"
+  },
+  {
+   "id": "source-location-map",
+   "kind": "source",
+   "status": "approved",
+   "file": "public/media/source/location-map.webp",
+   "source": "https://nvtvillassarjapur.com/nvt-codename-a-life-in-bloom/"
+  },
+  {
+   "id": "source-metro",
+   "kind": "source",
+   "status": "approved",
+   "file": "public/media/source/metro.webp",
+   "source": "https://nvtvillassarjapur.com/nvt-codename-a-life-in-bloom/"
+  },
+  {
+   "id": "source-schools",
+   "kind": "source",
+   "status": "approved",
+   "file": "public/media/source/schools.webp",
+   "source": "https://nvtvillassarjapur.com/nvt-codename-a-life-in-bloom/"
+  },
+  {
+   "id": "source-nvt-logo",
+   "kind": "source",
+   "status": "approved",
+   "file": "public/media/source/nvt-logo.webp",
+   "source": "https://nvtvillassarjapur.com/nvt-codename-a-life-in-bloom/"
+  }
+ ]
+}

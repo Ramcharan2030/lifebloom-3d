@@ -1,0 +1,75 @@
+{
+  "projectName": "A Life in Bloom",
+  "tagline": "A low-density villa community in East Bangalore",
+  "projectType": "villas",
+  "developer": { "name": "NVT Quality Lifestyle", "logo": "media/source/nvt-logo.png" },
+  "source": { "website": "https://nvtvillassarjapur.com/nvt-codename-a-life-in-bloom/" },
+  "status": "Pre-launch · Expressions of interest open",
+
+  "siteArea": "10-acre",
+  "phases": [
+    { "id": "P1", "name": "Phase 1", "acres": 7, "villas": 70 },
+    { "id": "P2", "name": "Phase 2", "acres": 3, "villas": 30 }
+  ],
+  "inventory": { "totalVillas": 100, "verify": true, "note": "Source page says 100 in one place and 104 in its FAQ; confirm with the client" },
+
+  "configurations": [
+    { "id": "carnation", "name": "Carnation", "bhk": 4, "builtUpSqft": 3752, "plot": "32' x 62'", "landSqft": 1924, "facing": ["North"], "floors": ["G", "1", "2"] },
+    { "id": "bluebell", "name": "Bluebell", "bhk": 5, "builtUpSqft": 4432, "plot": "32' x 74'", "landSqft": 2368, "facing": ["East", "West"], "floors": ["G", "1", "2"] }
+  ],
+  "pricing": { "show": false, "verify": true, "carnation": "₹5.73–5.98 Cr*", "bluebell": "₹6.80–7.05 Cr*" },
+  "rera": { "number": "PRM/KA/RERA/1251/308/PR/121026/009009", "verify": true },
+
+  "villaFeatures": ["Private lift provision", "Private backyard", "Terrace", "Skylight", "Balconies", "Skydeck (select villas)", "Imported marble in living & dining", "Teak main door"],
+
+  "amenities": {
+    "The Whispering Club": ["Co-working", "Gym", "Badminton", "Squash", "Indoor games", "Swimming pool", "Terrace"],
+    "Outdoors": ["Floral garden", "Birds' park", "Tree parks", "Hammock garden", "Amphitheatre", "Palm swing court", "Walkway", "Lawn", "Pavilion", "Gazebo", "Outdoor gym", "Yoga deck"],
+    "Kids & Sports": ["Kids' play area", "Tot-lot", "Sand pit", "Skating rink", "Cricket pitch", "Tennis court", "Half basketball court"]
+  },
+
+  "location": {
+    "address": "Off Whitefield–Varthur–Sarjapur Road, East Bangalore",
+    "points": [
+      { "name": "Greenwood International School", "distance": "Adjacent" },
+      { "name": "Dommasandra Metro (upcoming)", "distance": "~1 km" },
+      { "name": "Sarjapur Road", "distance": "On the road" }
+    ]
+  },
+
+  "style": {
+    "architecture": "contemporary Indian luxury G+2 villa",
+    "materials": "warm white facade with teak wood and natural stone accents, large glass openings",
+    "landscape": "lush tropical landscaping with flowering plants, mature trees, manicured lawns"
+  },
+  "brand": { "bg": "#14130F", "surface": "#1E1C17", "text": "#F3EDE1", "muted": "#A79E8B", "accent": "#C8A96A", "floralAccent": "#D9A5A0" },
+  "copy": {
+    "heroTitle": "A Life in Bloom",
+    "heroSub": "Villas in East Bangalore by NVT",
+    "timeOfDayTitle": "Your evening, before you buy",
+    "disclaimer": "All visuals are artist's impressions. Details are for general guidance, subject to change, and do not constitute a legal offer."
+  },
+
+  "defaultTime": "sunset",
+  "sun": { "sunrise": "6:15 am", "sunset": "6:15 pm" },
+
+  "scenes": [
+    { "id": "01-aerial",      "label": "The Community",          "timeOfDay": true,  "timelapse": true },
+    { "id": "02-villa-front", "label": "Your Villa",             "timeOfDay": true,  "timelapse": true },
+    { "id": "03-foyer",       "label": "Entrance",               "timeOfDay": false },
+    { "id": "04-living",      "label": "Ground · Living & Dining","timeOfDay": true, "floor": "G" },
+    { "id": "05-backyard",    "label": "Private Backyard",       "timeOfDay": true,  "floor": "G" },
+    { "id": "06-lift",        "label": "Private Lift",           "timeOfDay": false },
+    { "id": "07-bedroom",     "label": "First · Master Suite",   "timeOfDay": false, "floor": "1" },
+    { "id": "08-skylight",    "label": "Second · Skylight Lounge","timeOfDay": false, "floor": "2" },
+    { "id": "09-skydeck",     "label": "Skydeck",                "timeOfDay": true,  "timelapse": true, "floor": "2" },
+    { "id": "10-clubhouse",   "label": "The Whispering Club",    "timeOfDay": true }
+  ],
+  "transitions": ["01-02", "02-01", "02-03", "03-04", "04-05", "04-06", "06-07", "06-08", "08-09", "01-10"],
+  "ctas": ["Book site visit", "Get cost sheet", "Lock EOI price"],
+
+  "leads": { "enabled": false },
+  "deploy": { "target": "vercel" },
+
+  "automation": { "mode": "full-auto", "maxAttemptsPerAsset": 3, "maxVideoClips": 20 }
+}

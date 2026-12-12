@@ -3,8 +3,8 @@ public/media/explore/clips
 # Old doorway joins, no longer used
 public/media/explore/frames/front-living
 public/media/explore/frames/cfront-living
-media
+/media
 # keep scripts/media-index.mjs: "npm run build" runs it first (prebuild)
-scripts/*
-!scripts/media-index.mjs
+/scripts/*
+!/scripts/media-index.mjs
 *.md

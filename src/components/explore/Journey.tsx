@@ -42,15 +42,25 @@ function loadFrames(fr: Frames) {
   if (cache.has(fr.dir)) return;
   const arr: HTMLImageElement[] = new Array(fr.n);
   cache.set(fr.dir, arr);
-  for (const stride of [12, 4, 2, 1]) {
-    for (let i = 0; i < fr.n; i += stride) {
-      if (arr[i]) continue;
-      const img = new Image();
-      img.decoding = "async";
-      img.src = `${fr.dir}/${String(i + 1).padStart(3, "0")}.webp`;
-      arr[i] = img;
-    }
+  const add = (i: number, high = false) => {
+    if (i < 0 || i >= fr.n || arr[i]) return;
+    const img = new Image();
+    img.decoding = "async";
+    if (high) img.fetchPriority = "high";
+    img.src = `${fr.dir}/${String(i + 1).padStart(3, "0")}.webp`;
+    arr[i] = img;
+  };
+  // the ends first: a move must come to rest on its real last frame (the sharp photo), not a nearby one
+  for (let d = 0; d < 6; d++) {
+    add(fr.n - 1 - d, true);
+    add(d, true);
   }
+  for (const stride of [12, 4, 2, 1]) for (let i = 0; i < fr.n; i += stride) add(i);
+}
+/** is the frame a finished move rests on downloaded? */
+function endReady(fr: Frames) {
+  const img = cache.get(fr.dir)?.[fr.rev ? 0 : fr.n - 1];
+  return !!img && img.complete && img.naturalWidth > 0;
 }
 function nearestFrame(fr: Frames, idx: number) {
   const arr = cache.get(fr.dir);
@@ -273,9 +283,16 @@ export function Journey({ journey, plot, home = false }: { journey: J; plot?: Pl
 
   // which layers show
   const video = !!step.frames; // a camera move (video frames)
-  const showCanvas = video && (moving || holdF < 0.25);
+  const [, setEndTick] = useState(0);
+  const endOk = !video || endReady(step.frames!);
+  useEffect(() => {
+    if (endOk || !video) return;
+    const id = window.setInterval(() => endReady(step.frames!) && setEndTick((n) => n + 1), 100);
+    return () => window.clearInterval(id);
+  }, [endOk, video, step.frames]);
+  const showCanvas = video && (moving || holdF < 0.25 || !endOk);
   // the sharp photo: fades in as you arrive (over the video's last frame, or as a dissolve)
-  const stillOpacity = seg.i === 0 && !startsOnMap ? 1 : video ? (moving ? 0 : ease(clamp(holdF / 0.2))) : moving ? ease(f) : 1;
+  const stillOpacity = seg.i === 0 && !startsOnMap ? 1 : video ? (moving || !endOk ? 0 : ease(clamp(holdF / 0.2))) : moving ? ease(f) : 1;
   const stillScale = !video && moving && seg.i > 0 ? 1.05 - 0.05 * ease(f) : 1;
   // previous photo: under a dissolve (pushing gently forward), or handing over to the next video
   const prevOpacity = !prev || prev.map ? 0 : video ? (moving && f < 0.08 ? 1 - f / 0.08 : 0) : moving ? 1 : 0;

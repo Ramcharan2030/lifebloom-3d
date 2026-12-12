@@ -189,7 +189,7 @@ export const COMMUNITY: Journey = {
       id: "villas",
       kicker: "62 villas · Carnation 4 BHK and Bluebell 5 BHK",
       title: "Choose your villa",
-      text: "Click any villa to fly down to it and walk through.",
+      text: "Tap or click any villa to fly down to it and walk through.",
       still: MAP_STILL,
       picker: true,
       stop: "Click a villa",

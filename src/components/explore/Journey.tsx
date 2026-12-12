@@ -357,7 +357,7 @@ export function Journey({ journey, plot, home = false }: { journey: J; plot?: Pl
 
         {/* caption */}
         <div
-          className={`absolute left-5 max-w-lg sm:left-12 ${step.picker ? "top-28 sm:top-32" : "bottom-24 sm:bottom-28"}`}
+          className={`absolute left-5 max-w-lg sm:left-12 ${step.picker ? "top-28 sm:top-32" : "bottom-36 sm:bottom-28"}`}
           style={{
             opacity: seg.i === 0 ? (startsOnMap ? 1 : 1 - clamp(u / 0.4)) : moving ? (video ? 0 : clamp((f - 0.5) * 2)) : 1,
             transform: `translateY(${moving && seg.i > 0 ? 12 : 0}px)`,
@@ -459,11 +459,12 @@ function PickerLayer({ tod, onPick, style }: { tod: Tod; onPick: (p: Plot) => vo
   return (
     <div className="absolute inset-0 flex items-start justify-center bg-black px-3 pt-60 pb-24 sm:px-10 lg:items-center lg:pt-44" style={style}>
       <div className="w-full max-w-[1500px] overflow-x-auto">
-        <div className="relative w-full min-w-[900px] overflow-hidden rounded-2xl" style={{ aspectRatio: `${MAP_ASPECT}` }}>
+        <div className="relative w-full min-w-[1250px] overflow-hidden rounded-2xl sm:min-w-[900px]" style={{ aspectRatio: `${MAP_ASPECT}` }}>
           <TodImage still={MAP_STILL} tod={tod} />
           <PlotLayer onPick={onPick} />
         </div>
-        <div className="mt-3 flex gap-5 text-xs text-white/60">
+        <p className="mt-2 text-xs text-white/50 sm:hidden">Swipe sideways to see all 62 villas →</p>
+        <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-white/60">
           {project.configurations.map((c) => (
             <span key={c.id} className="flex items-center gap-2">
               <span className="size-2 rounded-full" style={{ background: TYPE_TINT[c.id] }} /> {c.name} · {c.bhk} BHK · {c.builtUpSqft.toLocaleString("en-IN")} sq ft
@@ -501,7 +502,8 @@ function MiniMap({
           open ? "bottom-1/2 right-1/2 w-[min(94vw,1300px)] translate-x-1/2 translate-y-1/2" : "bottom-16 right-4 w-[180px] sm:bottom-12 sm:right-5 sm:w-[260px]"
         }`}
       >
-        <div className="relative w-full" style={{ aspectRatio: `${MAP_ASPECT}` }}>
+        <div className={open ? "overflow-x-auto" : ""}>
+        <div className={`relative ${open ? "w-[1150px] sm:w-full" : "w-full"}`} style={{ aspectRatio: `${MAP_ASPECT}` }}>
           <TodImage still={MAP_STILL} tod={tod} />
           {open && <PlotLayer onPick={onPlot} current={plot?.id} />}
           {PLACES.map((p) => {
@@ -539,9 +541,10 @@ function MiniMap({
             </button>
           )}
         </div>
+        </div>
         {open && (
           <div className="flex items-center justify-between gap-3 px-5 py-3 text-[13px]">
-            <span className="text-white/55">Click a place — or any villa — to go straight there.</span>
+            <span className="text-white/55">Tap a place — or any villa — to go straight there.<span className="sm:hidden"> Swipe sideways for more.</span></span>
             <button onClick={() => setOpen(false)} className="flex h-8 items-center gap-1 rounded-full bg-white/10 px-3 text-white transition hover:bg-white/20">
               <X className="size-4" /> Close
             </button>

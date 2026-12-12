@@ -43,3 +43,5 @@ next-env.d.ts
 # build scratch
 /.next-build/
 /media/raw/
+
+.vercel

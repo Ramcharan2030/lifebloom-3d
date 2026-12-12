@@ -4,5 +4,7 @@ public/media/explore/clips
 public/media/explore/frames/front-living
 public/media/explore/frames/cfront-living
 media
-scripts
+# keep scripts/media-index.mjs: "npm run build" runs it first (prebuild)
+scripts/*
+!scripts/media-index.mjs
 *.md

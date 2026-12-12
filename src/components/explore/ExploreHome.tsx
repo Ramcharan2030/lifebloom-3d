@@ -9,6 +9,7 @@ import { Journey } from "./Journey";
 import { Amenities, CtaBar, FilmFooter, FloorPlans, LeadModal, Location } from "@/components/film/Sections";
 import { TodSwitch, useTod } from "./tod";
 import { TodImage } from "./TodImage";
+import { BASE } from "@/data/base";
 
 const TYPE_COLOR: Record<string, string> = { bluebell: "#a9c1ff", carnation: "#ffc2d4" };
 
@@ -142,7 +143,7 @@ export function ExploreHome() {
         </a>
         <nav className="hidden items-center gap-7 text-xs text-white/65 lg:flex">
           <a href="#map" className="transition hover:text-white">Pick a villa</a>
-          <a href="/clubhouse" className="transition hover:text-white">Clubhouse</a>
+          <a href={`${BASE}/clubhouse`} className="transition hover:text-white">Clubhouse</a>
           <a href="#floor-plans" className="transition hover:text-white">Floor plans</a>
           <a href="#amenities" className="transition hover:text-white">Amenities</a>
           <a href="#location" className="transition hover:text-white">Location</a>

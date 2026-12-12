@@ -6,6 +6,7 @@ import { setMediaSet, type MediaSet } from "@/data/scenes";
 import { SceneEngine } from "./SceneEngine";
 import { MasterPlan } from "./MasterPlan";
 import { Amenities, CtaBar, FilmFooter, FilmNav, FloorPlans, LeadModal, Location, Overview } from "./Sections";
+import { BASE } from "@/data/base";
 
 export function FilmPage({ set = "main" }: { set?: MediaSet }) {
   // switch media before anything below renders (scenes.ts exports live bindings)
@@ -33,7 +34,7 @@ export function FilmPage({ set = "main" }: { set?: MediaSet }) {
           </span>{" "}
           {/* full page load on purpose: the media set is module state */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a href="/" className="underline underline-offset-2">See the current site</a>
+          <a href={`${BASE}/`} className="underline underline-offset-2">See the current site</a>
         </div>
       )}
       <FilmNav onLead={setLead} />

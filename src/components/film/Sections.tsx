@@ -9,6 +9,7 @@ import { isVerified, logoSrc, project } from "@/data/project";
 import { CLUB_SCENE, SCENES } from "@/data/scenes";
 import { travel, toStage } from "./travel";
 import { ArtistImpressionBadge } from "./ArtistImpressionBadge";
+import { BASE } from "@/data/base";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -43,7 +44,7 @@ export function FilmNav({ onLead }: { onLead: (cta: string) => void }) {
         <a href="#floor-plans" className="hover:text-f-accent">Floor plans</a>
         <a href="#amenities" className="hover:text-f-accent">Amenities</a>
         <a href="#location" className="hover:text-f-accent">Location</a>
-        <a href="/3d" className="flex items-center gap-1.5 hover:text-f-accent">
+        <a href={`${BASE}/3d`} className="flex items-center gap-1.5 hover:text-f-accent">
           <Footprints className="size-4" /> Walk it in 3D
         </a>
       </nav>
@@ -161,7 +162,7 @@ export function FloorPlans({ onLead }: { onLead: (cta: string) => void }) {
                 </button>
               ))}
               <a
-                href={`/3d?explore=villa-${c.id === "carnation" ? "C2" : "F9"}`}
+                href={`${BASE}/3d?explore=villa-${c.id === "carnation" ? "C2" : "F9"}`}
                 className="flex min-h-12 items-center justify-between rounded-xl border border-white/10 px-4 text-sm transition hover:border-f-accent hover:text-f-accent"
               >
                 Walk every room of a {c.name} villa in 3D
@@ -339,7 +340,7 @@ export function LeadModal({ cta, onClose }: { cta: string; onClose: () => void }
     const payload = { cta, name: name.trim(), phone: `+91${digits}`, interest, at: new Date().toISOString() };
     console.log("[lead]", payload);
     try {
-      await fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+      await fetch(`${BASE}/api/lead`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
     } catch {
       /* stub: ignore */
     }
@@ -416,7 +417,7 @@ export function FilmFooter() {
           <p className="mt-2">All visuals are artist&apos;s impressions.</p>
           {isVerified(project.rera) && <p className="mt-2">RERA: {project.rera.number}</p>}
           <p className="mt-2">
-            <a href="/3d" className="underline-offset-4 hover:text-f-accent hover:underline">Walk the community in 3D</a>
+            <a href={`${BASE}/3d`} className="underline-offset-4 hover:text-f-accent hover:underline">Walk the community in 3D</a>
           </p>
         </div>
       </div>

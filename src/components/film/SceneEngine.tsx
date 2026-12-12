@@ -24,6 +24,7 @@ import { film, TIME_PRESETS, useFilm } from "./store";
 import { goBack, travel } from "./travel";
 import { TimeOfDayPanel, todWeights, tweenTime, T_MAX, T_MIN } from "./TimeOfDay";
 import { ArtistImpressionBadge } from "./ArtistImpressionBadge";
+import { BASE } from "@/data/base";
 
 // stills are 16:9; hotspot positions are % of the still
 const IMG_W = 16;
@@ -421,7 +422,7 @@ export function SceneEngine() {
             {picked && scene.id === VILLA_FRONT && (
               <p className="mt-1 text-sm text-f-text/90">
                 Plot {picked.id} · {pickedCfg?.name} {pickedCfg?.bhk} BHK · a typical villa is shown
-                <a href={`/3d?explore=villa-${picked.id}`} className="ml-3 inline-flex items-center gap-1 text-f-accent underline-offset-4 hover:underline">
+                <a href={`${BASE}/3d?explore=villa-${picked.id}`} className="ml-3 inline-flex items-center gap-1 text-f-accent underline-offset-4 hover:underline">
                   <Footprints className="size-3.5" /> Walk this plot in 3D
                 </a>
               </p>

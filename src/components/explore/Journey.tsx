@@ -209,7 +209,8 @@ export function Journey({ journey, plot, home = false }: { journey: J; plot?: Pl
       glideTo(yOf(i), Math.max(600, secs * 1000 * (1 - done)));
     };
   }, [segs, steps, yOf, glideTo]);
-  // stop scrolling in the last part of a transition (going forward) -> it finishes by itself
+  // never rest mid-transition: stop scrolling inside one and it carries on to the nearest sharp photo —
+  // forward to the next place when scrolling down, back to the previous one when scrolling up
   useEffect(() => {
     let timer = 0;
     let lastY = window.scrollY;
@@ -221,15 +222,16 @@ export function Journey({ journey, plot, home = false }: { journey: J; plot?: Pl
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         const L = live.current;
-        if (L.gliding || !down || !wrap.current) return;
+        if (L.gliding || !wrap.current) return;
         const pos = -wrap.current.getBoundingClientRect().top / window.innerHeight;
         const sg = L.segs.findLast((x) => pos >= x.start);
         if (!sg || sg.move <= 0) return;
         const p = (pos - sg.start) / sg.move;
-        if (p < 0.7 || p >= 1) return;
+        if (p <= 0.02 || p >= 1) return;
         const fr = L.steps[sg.i]?.frames;
         const secs = fr ? fr.n / fr.fps : 1.2;
-        glideTo(yOf(sg.i), Math.max(350, secs * 1000 * (1 - p)));
+        if (down || sg.i === 0) glideTo(down ? yOf(sg.i) : wrap.current.offsetTop, Math.max(350, secs * 1000 * (down ? 1 - p : p)));
+        else glideTo(yOf(sg.i - 1), Math.max(350, secs * 1000 * p));
       }, 160);
     };
     window.addEventListener("scroll", onScroll, { passive: true });

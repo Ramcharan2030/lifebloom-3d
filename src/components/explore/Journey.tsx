@@ -209,6 +209,35 @@ export function Journey({ journey, plot, home = false }: { journey: J; plot?: Pl
       glideTo(yOf(i), Math.max(600, secs * 1000 * (1 - done)));
     };
   }, [segs, steps, yOf, glideTo]);
+  // stop scrolling in the last part of a transition (going forward) -> it finishes by itself
+  useEffect(() => {
+    let timer = 0;
+    let lastY = window.scrollY;
+    let down = true;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y !== lastY) down = y > lastY;
+      lastY = y;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const L = live.current;
+        if (L.gliding || !down || !wrap.current) return;
+        const pos = -wrap.current.getBoundingClientRect().top / window.innerHeight;
+        const sg = L.segs.findLast((x) => pos >= x.start);
+        if (!sg || sg.move <= 0) return;
+        const p = (pos - sg.start) / sg.move;
+        if (p < 0.7 || p >= 1) return;
+        const fr = L.steps[sg.i]?.frames;
+        const secs = fr ? fr.n / fr.fps : 1.2;
+        glideTo(yOf(sg.i), Math.max(350, secs * 1000 * (1 - p)));
+      }, 160);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer);
+    };
+  }, [glideTo, yOf]);
   // no scrolling against a move that is playing by itself
   useEffect(() => {
     const block = (e: Event) => live.current.gliding && e.preventDefault();
@@ -290,9 +319,12 @@ export function Journey({ journey, plot, home = false }: { journey: J; plot?: Pl
     const id = window.setInterval(() => endReady(step.frames!) && setEndTick((n) => n + 1), 100);
     return () => window.clearInterval(id);
   }, [endOk, video, step.frames]);
-  const showCanvas = video && (moving || holdF < 0.25 || !endOk);
-  // the sharp photo: fades in as you arrive (over the video's last frame, or as a dissolve)
-  const stillOpacity = seg.i === 0 && !startsOnMap ? 1 : video ? (moving || !endOk ? 0 : ease(clamp(holdF / 0.2))) : moving ? ease(f) : 1;
+  const showCanvas = video && (moving || holdF < 0.6 || !endOk);
+  // the sharp photo: the moment a video move ends it takes over from the last frame by itself (a short
+  // timed fade, no extra scrolling), so every transition comes to rest on the full-quality picture.
+  // Dissolves fade it in with the scroll.
+  const stillOpacity = seg.i === 0 && !startsOnMap ? 1 : video ? (moving || !endOk ? 0 : 1) : moving ? ease(f) : 1;
+  const stillFade = video && stillOpacity === 1 ? "opacity .45s ease-out" : "none";
   const stillScale = !video && moving && seg.i > 0 ? 1.05 - 0.05 * ease(f) : 1;
   // previous photo: under a dissolve (pushing gently forward), or handing over to the next video
   const prevOpacity = !prev || prev.map ? 0 : video ? (moving && f < 0.08 ? 1 - f / 0.08 : 0) : moving ? 1 : 0;
@@ -341,9 +373,9 @@ export function Journey({ journey, plot, home = false }: { journey: J; plot?: Pl
         {/* this place: the sharp photo for the chosen time of day */}
         {!(startsOnMap && seg.i === 0) &&
           (step.picker ? (
-            <PickerLayer tod={tod} onPick={pickPlot} style={{ opacity: stillOpacity }} />
+            <PickerLayer tod={tod} onPick={pickPlot} style={{ opacity: stillOpacity, transition: stillFade }} />
           ) : (
-            <TodImage still={step.still} tod={tod} style={{ opacity: stillOpacity, transform: `scale(${stillScale})` }} />
+            <TodImage still={step.still} tod={tod} style={{ opacity: stillOpacity, transition: stillFade, transform: `scale(${stillScale})` }} />
           ))}
 
         {/* scrims */}

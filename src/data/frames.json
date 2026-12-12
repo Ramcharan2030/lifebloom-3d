@@ -1,0 +1,138 @@
+{
+ "bedroom-skylight": {
+  "n": 101,
+  "fps": 20
+ },
+ "cfront-living": {
+  "n": 170,
+  "fps": 20
+ },
+ "club-pool": {
+  "n": 101,
+  "fps": 20
+ },
+ "cowork-terrace": {
+  "n": 101,
+  "fps": 20
+ },
+ "drone-bfront": {
+  "n": 101,
+  "fps": 20
+ },
+ "drone-cfront": {
+  "n": 101,
+  "fps": 20
+ },
+ "drone-club": {
+  "n": 101,
+  "fps": 20
+ },
+ "front-living": {
+  "n": 170,
+  "fps": 20
+ },
+ "gym-cowork": {
+  "n": 101,
+  "fps": 20
+ },
+ "lift-bedroom": {
+  "n": 101,
+  "fps": 20
+ },
+ "living-backyard": {
+  "n": 101,
+  "fps": 20
+ },
+ "pool-gym": {
+  "n": 101,
+  "fps": 20
+ },
+ "skylight-skydeck": {
+  "n": 101,
+  "fps": 20
+ },
+ "drone-gate": {
+  "n": 101,
+  "fps": 20
+ },
+ "gate-club": {
+  "n": 101,
+  "fps": 20
+ },
+ "pool-park": {
+  "n": 101,
+  "fps": 20
+ },
+ "park-bfront": {
+  "n": 101,
+  "fps": 20
+ },
+ "park-cfront": {
+  "n": 101,
+  "fps": 20
+ },
+ "bb-front-living": {
+  "n": 118,
+  "fps": 20
+ },
+ "bb-living-kitchen": {
+  "n": 118,
+  "fps": 20
+ },
+ "bb-kitchen-garden": {
+  "n": 118,
+  "fps": 20
+ },
+ "bb-garden-gbed": {
+  "n": 118,
+  "fps": 20
+ },
+ "bb-gbed-lounge": {
+  "n": 118,
+  "fps": 20
+ },
+ "bb-master-terrace": {
+  "n": 118,
+  "fps": 20
+ },
+ "cn-front-living": {
+  "n": 118,
+  "fps": 20
+ },
+ "bb-lounge-master": {
+  "n": 118,
+  "fps": 20
+ },
+ "cn-living-kitchen": {
+  "n": 118,
+  "fps": 20
+ },
+ "cn-kitchen-garden": {
+  "n": 118,
+  "fps": 20
+ },
+ "cn-garden-gbed": {
+  "n": 118,
+  "fps": 20
+ },
+ "cn-gbed-lounge": {
+  "n": 118,
+  "fps": 20
+ },
+ "cn-lounge-master": {
+  "n": 118,
+  "fps": 20
+ },
+ "cn-master-terrace": {
+  "n": 118,
+  "fps": 20
+ },
+ "club-bfront": {
+  "n": 118,
+  "fps": 20
+ },
+ "gate-park": {
+  "n": 121,
+  "fps": 20
+ }
+}

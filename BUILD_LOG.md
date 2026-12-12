@@ -75,3 +75,77 @@ Drop raw clips into `media/raw/` named `{from}-{to}.mp4`, then run `npm run enco
 
 ## Phase 6: deploy
 Not deployed yet. `vercel.json` sets immutable caching for `/media`.
+
+## Prototype film from the 3D model (no Higgsfield credits)
+- `/prototype` = the same cinematic site, but every still and transition is rendered from the existing 3D model
+  (`/capture` page + `scripts/render-proto.mjs`, headless Chromium on the GPU, ~10 fps). Media in `public/media/proto/`.
+- 10 stills (1920×1080 webp) + 10 clips (1280×720 H.264, 4–7 s, ~15 MB total). Camera paths in `src/components/proto/shots.ts`.
+- `scenes.ts` now has media sets (`main` / `proto`, `setMediaSet`); proto hotspots in `scene-meta-proto.json`.
+- Labelled "3D draft" + a top banner; `noindex`.
+- Fix found while testing: a click during a clip's fade-out could clear the *next* clip and lock the tour. Clip end is now
+  per-clip, and a stall timeout (duration + 4 s) guarantees the tour never locks.
+- Re-render: `npm run dev` (port 3210), then `node scripts/render-proto.mjs all` (or `stills`/`clips` + ids).
+
+## Scroll-driven explorer (Higgsfield) — now the home page
+- `/` = photoreal aerial map (Higgsfield edit of the master plan, so plot polygons line up) with Day/Sunset/Night;
+  all 62 plots clickable (Bluebell/Carnation filter) + the clubhouse. Old film site moved to `/film`.
+- `/villa/[plot]` = scroll journey for that plot's type: map zoom onto the plot → drone descent → front → entrance →
+  living → backyard → lift → master suite → skylight lounge → sky deck. Carnation has its own front + entrance move;
+  interiors are shared and labelled as representative.
+- `/clubhouse` = map → drone to club → pool → gym → co-working → terrace.
+- Media: 48 stills (16 places × day/sunset/night, GPT Image 2.6 edits) + 14 Seedance 2.5 moves (720p, 5 s, start+end
+  frame), scrub-encoded (`-g 4`) in `public/media/explore`. Raw downloads in `media/raw` (gitignored).
+  `scripts/hf-fetch.mjs` downloads + installs results; `src/data/explore.ts` falls back to 3D drafts if a file is missing.
+- Credits: 592 of 1000 used (408 left).
+
+## Round 2 — smooth scroll, community walk, minimap
+- **Smoothness:** moves are now frame sequences (`public/media/explore/frames`, 20 fps WebP, built by
+  `scripts/make-frames.mjs`) drawn on a canvas, with the scroll position eased. Video seeking is gone.
+- **Furniture no longer swaps:** the view rests on the move's own last frame. The front-door move and the
+  hallway-to-living move began in different hallways; they are now joined at the doorway (`front-living`,
+  `cfront-living`), so one hallway runs from the door to the living room. Sunset/night real stills fade in only while resting.
+- **Home = community walk:** aerial over the villas → stop at the entry gate & security kiosk ("Scroll to enter")
+  → through the gate to the clubhouse → pool → central park (stop: choose Carnation or Bluebell) → villa front → rooms.
+  Gate and park views were made from the developer's official renders (community.webp, floral.webp).
+- **Minimap** (bottom right, after the gate): click to enlarge; click a place to dissolve straight there
+  (same page, or `/clubhouse?at=gym` etc.).
+- Interiors follow the layout readable in the (blurred) published plan and are labelled as indicative.
+- Credits this round: 187 (5 moves + 6 stills); 221 left.
+
+## Round 3 — real time-of-day, sharp stops, villa map, distinct 4/5 BHK interiors
+
+Feedback: ghosted doorway transition; night/sunset looked like a dark "shadow"; garden/villa/club blurry;
+map flow should be entrance → garden → pick any villa; 4 BHK and 5 BHK interiors were identical.
+
+- **Engine (`Journey.tsx`)**: camera-move video plays only in Day. Sunset/Night use the real
+  sunset/night photos for every place with a soft zoom-dissolve between them (no CSS darkening, no tint).
+  Whenever you stop, the full-resolution 1920px photo fades in over the 720p video frame, so rests are sharp.
+  The selected time of day's photo loads first (eager, high priority).
+- **Flow**: the home walk is aerial → gate (stop) → clubhouse → pool → central park → **Choose your villa**
+  (full clickable plot map of all 62 villas → /villa/{id}). Branch buttons removed.
+  The expanded minimap also has every villa clickable, plus the place dots.
+- **Interiors**: no video inside the house any more (removes the front→living doorway join).
+  Separate sets per type, 7 rooms each, generated from one living-room reference per type so
+  finishes stay consistent: living, kitchen, private garden, ground-floor bedroom, first-floor family
+  lounge, master suite, top floor & terrace.
+  - Bluebell 5 BHK (`bb-*`): living along the left, walnut, grey-white marble, open timber stair + lift.
+  - Carnation 4 BHK (`cn-*`): living with stair/lift core on the right, white oak, beige marble, sage
+    kitchen, large front pergola terrace (from the plan).
+  - Each room has day / sunset / night versions (edits of the day image, same camera and furniture).
+- Credits: ~ 2 per image; this round ≈ 90 credits.
+
+### Round 3b — video back everywhere (user: "I need the video")
+
+Removing the video in round 3 was wrong; reverted and extended:
+- Camera-move video plays in every time of day (lightly graded at sunset/night); the real photo
+  for that time fades in when you stop.
+- Home: gate → **garden plays by itself** (new `gate-park` drone shot, Seedance) once you scroll past
+  the gate → pool → clubhouse (existing shots played in reverse) → a villa (`club-bfront`) →
+  Choose your villa (all 62 clickable).
+- Picking a villa (map, minimap) opens it and **flies in by itself**: map zoom + drone shot to its front door.
+  Picking the clubhouse does the same with the clubhouse drone shot.
+- Inside each villa, scrolling plays a walk-through video between every room
+  (14 clips, `bb-*`/`cn-*`, Hailuo start/end-frame, each ending exactly on that room's photo).
+- `make-frames.mjs` no longer builds the old ghosted front-living joins.
+- Note: run `node scripts/media-index.mjs` after `make-frames.mjs` so new frames are picked up.
+- Credits: 14 × 6 + 6 + 35 ≈ 125.

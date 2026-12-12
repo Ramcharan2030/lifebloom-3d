@@ -30,7 +30,7 @@ const goScene = (id: string) => {
 // --------------------------------------------------------------- top bar ----
 export function FilmNav({ onLead }: { onLead: (cta: string) => void }) {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
+    <header className="fixed inset-x-0 top-0 z-40 [.proto_&]:top-7 flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
       <a href="#stage" className="flex items-center gap-3" aria-label={project.projectName}>
         {logoSrc && (
           // eslint-disable-next-line @next/next/no-img-element

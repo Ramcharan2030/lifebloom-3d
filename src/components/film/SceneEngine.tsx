@@ -265,15 +265,42 @@ export function SceneEngine() {
     if (!busy && hotLayer.current) gsap.to(hotLayer.current, { autoAlpha: 1, duration: 0.6, delay: 0.15 });
   }, [busy, sceneId]);
 
-  const onClipEnd = () => {
+  const clipDone = useRef<string | null>(null);
+  const onClipEnd = (e?: React.SyntheticEvent<HTMLVideoElement>) => {
+    const el = e?.currentTarget ?? video.current;
+    const src = el?.getAttribute("src") ?? null;
+    if (!src || clipDone.current === src) return; // already handled (ended + timeout, or error)
+    clipDone.current = src;
     finish(film.get().scene, film.get().queue[0]);
-    // keep the last video frame up until the still is painted, then drop the clip
+    // keep the last frame up until the still is painted, then fade out *this* clip only,
+    // so a click during the fade can't remove the next clip
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
-        if (video.current) gsap.to(video.current, { opacity: 0, duration: 0.35, onComplete: () => setClip(null) });
+        if (el) gsap.to(el, { opacity: 0, duration: 0.35, onComplete: () => setClip((c) => (c?.src === src ? null : c)) });
+        else setClip((c) => (c?.src === src ? null : c));
       }),
     );
   };
+
+  // safety net: a clip that stalls or never fires "ended" must not lock the tour
+  useEffect(() => {
+    if (!clip) return;
+    clipDone.current = null;
+    const el = video.current;
+    let timer = window.setTimeout(() => onClipEnd(), 15000);
+    const onMeta = () => {
+      if (!el || !isFinite(el.duration)) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => onClipEnd(), (el.duration + 4) * 1000);
+    };
+    el?.addEventListener("loadedmetadata", onMeta);
+    if (el && el.readyState >= 1) onMeta(); // metadata already loaded (cached clip)
+    return () => {
+      window.clearTimeout(timer);
+      el?.removeEventListener("loadedmetadata", onMeta);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clip]);
 
   // ---- keyboard ----
   useEffect(() => {

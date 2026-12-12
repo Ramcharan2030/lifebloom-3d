@@ -3,6 +3,7 @@
 //  - media.json: which media files really exist in /public/media (written by scripts/media-index.mjs)
 import { project } from "./project";
 import meta from "./scene-meta.json";
+import metaProto from "./scene-meta-proto.json";
 import media from "./media.json";
 
 export type TimeOfDay = "morning" | "sunset" | "bluehour" | "night";
@@ -30,25 +31,36 @@ export type Scene = {
 };
 
 type Meta = Record<string, { hotspots?: Record<string, { x: number; y: number }>; focal?: { x: number; y: number }; baseTime?: string }>;
-const M = meta as Meta;
+
+/**
+ * Media sets: "main" is the real site (/media), "proto" is the draft film rendered from the
+ * 3D model (/media/proto), used by /prototype to review framing and flow before spending credits.
+ */
+export type MediaSet = "main" | "proto";
+const SETS: Record<MediaSet, { root: string; meta: Meta }> = {
+  main: { root: "/media", meta: meta as Meta },
+  proto: { root: "/media/proto", meta: metaProto as Meta },
+};
 const FILES = new Set<string>((media as { files: string[] }).files);
 export const has = (path: string) => FILES.has(path);
 
 const slugOf = (id: string) => id.replace(/^\d+-/, "");
 
-export const SCENES: Scene[] = project.scenes.map((s) => {
+function build(set: MediaSet): Scene[] {
+  const { root, meta: M } = SETS[set];
+  return project.scenes.map((s) => {
   const out = project.transitions.filter((e) => e.split("-")[0] === s.id.slice(0, 2));
   const stills: Scene["stills"] = {};
   if (s.timeOfDay) {
     for (const t of TODS) {
-      const p = `/media/scenes/${s.id}-${t}.webp`;
+      const p = `${root}/scenes/${s.id}-${t}.webp`;
       if (has(p)) stills[t] = p;
     }
   }
   // single still: used when there are no time-of-day variants (yet)
-  const base = `/media/scenes/${s.id}.webp`;
+  const base = `${root}/scenes/${s.id}.webp`;
   if (has(base)) stills.base = base;
-  const tl = `/media/timelapse/${s.id}.mp4`;
+  const tl = `${root}/timelapse/${s.id}.mp4`;
   const hotspots: Hotspot[] = out.map((edge) => {
     const toPrefix = edge.split("-")[1];
     const target = project.scenes.find((q) => q.id.startsWith(toPrefix))!;
@@ -69,7 +81,19 @@ export const SCENES: Scene[] = project.scenes.map((s) => {
     variants: TODS.filter((t) => stills[t]).length >= 2,
     graded: s.timeOfDay && TODS.filter((t) => stills[t]).length < 2 && !!stills.base && M[s.id]?.baseTime !== "night",
   };
-});
+  });
+}
+
+let ROOT = SETS.main.root;
+export let MEDIA_SET: MediaSet = "main";
+export let SCENES: Scene[] = build("main");
+/** Switch the media set (live binding: every importer sees the new SCENES). Idempotent. */
+export function setMediaSet(set: MediaSet) {
+  if (set === MEDIA_SET) return;
+  MEDIA_SET = set;
+  ROOT = SETS[set].root;
+  SCENES = build(set);
+}
 
 export const sceneById = (id: string) => SCENES.find((s) => s.id === id)!;
 export const sceneBySlug = (slug: string) => SCENES.find((s) => s.slug === slug);
@@ -78,10 +102,10 @@ const prefix = (id: string) => id.slice(0, 2);
 /** Clip for a move from scene a to scene b, if it exists. */
 export function clipFor(a: string, b: string): { src: string; src720?: string; poster?: string } | null {
   const name = `${prefix(a)}-${prefix(b)}`;
-  const src = `/media/transitions/${name}.mp4`;
+  const src = `${ROOT}/transitions/${name}.mp4`;
   if (!has(src)) return null;
-  const src720 = `/media/transitions/${name}-720.mp4`;
-  const poster = `/media/posters/${name}-first.jpg`;
+  const src720 = `${ROOT}/transitions/${name}-720.mp4`;
+  const poster = `${ROOT}/posters/${name}-first.jpg`;
   return { src, src720: has(src720) ? src720 : undefined, poster: has(poster) ? poster : undefined };
 }
 

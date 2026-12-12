@@ -1,5 +1,5 @@
-import { FilmPage } from "@/components/film/FilmPage";
+import { ExploreHome } from "@/components/explore/ExploreHome";
 
 export default function Home() {
-  return <FilmPage />;
+  return <ExploreHome />;
 }

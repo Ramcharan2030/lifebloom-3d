@@ -1,0 +1,89 @@
+{
+ "01-aerial": {
+  "hotspots": {
+   "02-villa-front": {
+    "x": 66,
+    "y": 60
+   },
+   "10-clubhouse": {
+    "x": 30,
+    "y": 55
+   }
+  }
+ },
+ "02-villa-front": {
+  "hotspots": {
+   "01-aerial": {
+    "x": 12,
+    "y": 40
+   },
+   "03-foyer": {
+    "x": 53,
+    "y": 66
+   }
+  },
+  "focal": {
+   "x": 53,
+   "y": 50
+  }
+ },
+ "03-foyer": {
+  "hotspots": {
+   "04-living": {
+    "x": 72,
+    "y": 55
+   }
+  }
+ },
+ "04-living": {
+  "hotspots": {
+   "05-backyard": {
+    "x": 25,
+    "y": 50
+   },
+   "06-lift": {
+    "x": 72,
+    "y": 40
+   }
+  }
+ },
+ "05-backyard": {
+  "focal": {
+   "x": 30,
+   "y": 50
+  }
+ },
+ "06-lift": {
+  "hotspots": {
+   "07-bedroom": {
+    "x": 42,
+    "y": 40
+   },
+   "08-skylight": {
+    "x": 42,
+    "y": 58
+   }
+  },
+  "focal": {
+   "x": 50,
+   "y": 50
+  }
+ },
+ "08-skylight": {
+  "hotspots": {
+   "09-skydeck": {
+    "x": 25,
+    "y": 45
+   }
+  }
+ },
+ "09-skydeck": {
+  "baseTime": "night"
+ },
+ "10-clubhouse": {
+  "focal": {
+   "x": 42,
+   "y": 50
+  }
+ }
+}

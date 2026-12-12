@@ -192,3 +192,86 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---- minimal theme (explore pages): neutral black & white, one sans family, quiet controls ---- */
+.mini {
+  --f-bg: #000;
+  --f-surface: #111112;
+  --f-text: #f5f5f7;
+  --f-muted: #8e8e93;
+  --f-accent: #f5f5f7;
+  --f-floral: #f5f5f7;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  letter-spacing: -0.011em;
+  background: #000;
+}
+.mini ::selection {
+  background: #f5f5f7;
+  color: #000;
+}
+.mini .serif {
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.mini .kicker {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--f-muted) !important;
+}
+.mini .glass {
+  background: rgba(22, 22, 23, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+/* the bottom action bar: one quiet pill */
+.mini .fixed.bottom-0 > .glass {
+  border-radius: 999px;
+  padding: 4px;
+  background: rgba(22, 22, 23, 0.72);
+}
+.mini .fixed.bottom-0 > .glass > button {
+  border-radius: 999px;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.mini .fixed.bottom-0 > .glass > button:first-child {
+  background: #f5f5f7;
+  color: #000;
+}
+.mini [role="dialog"] .glass {
+  border-radius: 22px;
+  background: rgba(18, 18, 19, 0.92);
+}
+.mini [role="dialog"] button.rounded-xl,
+.mini [role="dialog"] input,
+.mini [role="dialog"] select,
+.mini [role="dialog"] .rounded-xl {
+  border-radius: 12px;
+}
+.mini section h2.serif {
+  font-size: clamp(2.2rem, 4.6vw, 3.75rem) !important;
+}
+.mini .border-white\/10 {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.mini .stage .kicker {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+.mini .stage h2,
+.mini .stage h2 + p {
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.35);
+}
+.mini .bg-\[\#f6f1e8\] {
+  background: #f5f5f7;
+}
+.mini .bg-\[\#100f0c\] {
+  background: #0b0b0c;
+}

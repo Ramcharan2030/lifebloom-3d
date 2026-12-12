@@ -1,0 +1,8 @@
+# Source videos are only used to re-extract frames (scripts/make-frames.mjs); the site draws the frames.
+public/media/explore/clips
+# Old doorway joins, no longer used
+public/media/explore/frames/front-living
+public/media/explore/frames/cfront-living
+media
+scripts
+*.md

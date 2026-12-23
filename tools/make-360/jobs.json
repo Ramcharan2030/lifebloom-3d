@@ -1,0 +1,1098 @@
+[
+{
+"k": "a5-dining",
+"home": "A5",
+"room": "Dining room",
+"px": 427,
+"pz": 872,
+"free": 0.79,
+"look": -124,
+"out": false,
+"ways": [
+[
+"bedroom-3",
+107.3,
+4.8
+],
+[
+"kitchen",
+157.7,
+4.9
+],
+[
+"study",
+42.5,
+5.7
+],
+[
+"living",
+93.0,
+4.2
+]
+],
+"top": 0.163
+},
+{
+"k": "a6-drawing",
+"home": "A6",
+"room": "Drawing room",
+"px": 820,
+"pz": 1199,
+"free": 0.81,
+"look": 59,
+"out": false,
+"ways": [
+[
+"study",
+-10.6,
+10.5
+],
+[
+"living",
+-14.1,
+7.9
+]
+],
+"top": 0.26
+},
+{
+"k": "aw-balcony",
+"home": "A1",
+"room": "Balcony",
+"px": 552,
+"pz": 1205,
+"free": 0.78,
+"look": -159,
+"out": true,
+"ways": [
+[
+"dining",
+-20.7,
+0.9
+]
+],
+"top": 0.218
+},
+{
+"k": "aw-bedroom-2",
+"home": "A1",
+"room": "Bedroom 2",
+"px": 796,
+"pz": 621,
+"free": 0.71,
+"look": 41,
+"out": false,
+"ways": [
+[
+"living",
+-88.8,
+6.5
+]
+],
+"top": 0.146
+},
+{
+"k": "aw-bedroom-3",
+"home": "A1",
+"room": "Bedroom 3",
+"px": 850,
+"pz": 986,
+"free": 0.68,
+"look": 170,
+"out": false,
+"ways": [
+[
+"dining",
+-79.8,
+0.8
+],
+[
+"toilet-3",
+40.4,
+1.0
+],
+[
+"kitchen",
+-100.3,
+6.1
+]
+],
+"top": 0.073
+},
+{
+"k": "aw-dining",
+"home": "A1",
+"room": "Dining room",
+"px": 512,
+"pz": 809,
+"free": 0.84,
+"look": -151,
+"out": false,
+"ways": [
+[
+"bedroom-2",
+40.8,
+2.9
+],
+[
+"bedroom-3",
+137.9,
+2.9
+],
+[
+"balcony",
+177.9,
+3.9
+],
+[
+"kitchen",
+-143.7,
+3.6
+],
+[
+"living",
+-52.8,
+3.9
+],
+[
+"drawing",
+11.1,
+5.8
+]
+],
+"top": 0.272
+},
+{
+"k": "aw-drawing",
+"home": "A1",
+"room": "Drawing room",
+"px": 691,
+"pz": 247,
+"free": 0.85,
+"look": 59,
+"out": false,
+"ways": [
+[
+"dining",
+-150.8,
+7.7
+],
+[
+"living",
+-155.9,
+3.8
+]
+],
+"top": 0.271
+},
+{
+"k": "aw-kitchen",
+"home": "A1",
+"room": "Kitchen",
+"px": 240,
+"pz": 1077,
+"free": 0.84,
+"look": -128,
+"out": false,
+"ways": [
+[
+"utility",
+-31.6,
+1.5
+],
+[
+"dining",
+65.2,
+3.6
+]
+],
+"top": 0.218
+},
+{
+"k": "aw-living",
+"home": "A1",
+"room": "Living room",
+"px": 348,
+"pz": 692,
+"free": 0.73,
+"look": -103,
+"out": false,
+"ways": [
+[
+"master",
+-3.5,
+2.5
+],
+[
+"bedroom-2",
+78.0,
+4.0
+],
+[
+"dining",
+147.1,
+3.7
+]
+],
+"top": 0.155
+},
+{
+"k": "aw-master",
+"home": "A1",
+"room": "Master bedroom",
+"px": 311,
+"pz": 375,
+"free": 0.79,
+"look": -54,
+"out": false,
+"ways": [
+[
+"living",
+167.2,
+1.3
+],
+[
+"master-bath",
+69.7,
+1.5
+],
+[
+"dining",
+160.5,
+7.3
+]
+],
+"top": 0.189
+},
+{
+"k": "aw-master-bath",
+"home": "A1",
+"room": "Master bath",
+"px": 446,
+"pz": 277,
+"free": 0.6,
+"look": 27,
+"out": false,
+"ways": [
+[
+"master",
+-149.0,
+1.3
+],
+[
+"living",
+-149.5,
+4.6
+]
+],
+"top": 0.077
+},
+{
+"k": "aw-toilet-3",
+"home": "A1",
+"room": "Toilet 3",
+"px": 797,
+"pz": 902,
+"free": 0.52,
+"look": -51,
+"out": false,
+"ways": [
+[
+"bedroom-3",
+177.2,
+0.4
+]
+],
+"top": 0.066
+},
+{
+"k": "aw-utility",
+"home": "A1",
+"room": "Utility",
+"px": 158,
+"pz": 904,
+"free": 0.69,
+"look": -11,
+"out": false,
+"ways": [
+[
+"kitchen",
+165.6,
+0.8
+]
+],
+"top": 0.141
+},
+{
+"k": "aw2-bedroom-2",
+"home": "A2",
+"room": "Bedroom 2",
+"px": 796,
+"pz": 621,
+"free": 0.71,
+"look": 41,
+"out": false,
+"ways": [
+[
+"living",
+-88.8,
+6.5
+]
+],
+"top": 0.146
+},
+{
+"k": "aw2-living",
+"home": "A2",
+"room": "Living room",
+"px": 348,
+"pz": 692,
+"free": 0.73,
+"look": -103,
+"out": false,
+"ways": [
+[
+"master",
+-3.5,
+2.5
+],
+[
+"bedroom-2",
+78.0,
+4.0
+],
+[
+"dining",
+147.1,
+3.7
+]
+],
+"top": 0.155
+},
+{
+"k": "bedroom-2",
+"home": "A4",
+"room": "Bedroom 2",
+"px": 942,
+"pz": 417,
+"free": 0.8,
+"look": 40,
+"out": false,
+"ways": [
+[
+"living",
+-98.7,
+1.6
+]
+],
+"top": 0.16
+},
+{
+"k": "bedroom-3",
+"home": "A4",
+"room": "Bedroom 3",
+"px": 942,
+"pz": 816,
+"free": 0.76,
+"look": 75,
+"out": false,
+"ways": [
+[
+"toilet-3",
+-18.3,
+0.8
+]
+],
+"top": 0.153
+},
+{
+"k": "bn-balcony",
+"home": "B4",
+"room": "Balcony",
+"px": 778,
+"pz": 181,
+"free": 0.79,
+"look": -22,
+"out": true,
+"ways": [
+[
+"dining",
+-174.8,
+1.0
+]
+],
+"top": 0.249
+},
+{
+"k": "bn-bedroom-2",
+"home": "B4",
+"room": "Bedroom 2",
+"px": 1060,
+"pz": 462,
+"free": 0.66,
+"look": 42,
+"out": false,
+"ways": [
+[
+"dining",
+-88.4,
+2.6
+]
+],
+"top": 0.07
+},
+{
+"k": "bn-bedroom-3",
+"home": "B4",
+"room": "Bedroom 3",
+"px": 1007,
+"pz": 841,
+"free": 0.64,
+"look": 130,
+"out": false,
+"ways": [
+[
+"toilet-3",
+17.4,
+1.7
+],
+[
+"dining",
+-17.7,
+2.4
+]
+],
+"top": 0.079
+},
+{
+"k": "bn-dining",
+"home": "B4",
+"room": "Dining room",
+"px": 679,
+"pz": 513,
+"free": 0.78,
+"look": -27,
+"out": false,
+"ways": [
+[
+"master",
+-84.7,
+0.9
+],
+[
+"bedroom-2",
+78.7,
+3.0
+],
+[
+"toilet-3",
+115.8,
+4.7
+],
+[
+"living",
+-161.4,
+2.8
+],
+[
+"balcony",
+20.5,
+2.9
+]
+],
+"top": 0.178
+},
+{
+"k": "bn-kitchen",
+"home": "B4",
+"room": "Kitchen",
+"px": 460,
+"pz": 953,
+"free": 0.73,
+"look": -129,
+"out": false,
+"ways": [
+[
+"utility",
+-91.8,
+1.4
+],
+[
+"living",
+34.6,
+2.7
+],
+[
+"dining",
+33.2,
+6.3
+]
+],
+"top": 0.239
+},
+{
+"k": "bn-living",
+"home": "B4",
+"room": "Living room",
+"px": 859,
+"pz": 1009,
+"free": 0.75,
+"look": -54,
+"out": false,
+"ways": [
+[
+"dining",
+12.6,
+4.3
+]
+],
+"top": 0.167
+},
+{
+"k": "bn-master",
+"home": "B4",
+"room": "Master bedroom",
+"px": 486,
+"pz": 483,
+"free": 0.76,
+"look": -42,
+"out": false,
+"ways": [
+[
+"dining",
+101.3,
+1.3
+],
+[
+"toilet-3",
+110.4,
+6.8
+],
+[
+"master-bath",
+-163.7,
+2.0
+]
+],
+"top": 0.183
+},
+{
+"k": "bn-master-bath",
+"home": "B4",
+"room": "Master bath",
+"px": 395,
+"pz": 668,
+"free": 0.54,
+"look": -150,
+"out": false,
+"ways": [],
+"top": 0.061
+},
+{
+"k": "bn-toilet-3",
+"home": "B4",
+"room": "Toilet 3",
+"px": 1091,
+"pz": 696,
+"free": 0.48,
+"look": 108,
+"out": false,
+"ways": [
+[
+"dining",
+-68.6,
+1.8
+]
+],
+"top": 0.058
+},
+{
+"k": "bn-utility",
+"home": "B4",
+"room": "Utility",
+"px": 272,
+"pz": 951,
+"free": 0.73,
+"look": -159,
+"out": false,
+"ways": [
+[
+"kitchen",
+95.6,
+0.7
+],
+[
+"dining",
+63.7,
+7.6
+]
+],
+"top": 0.148
+},
+{
+"k": "bs-balcony",
+"home": "B1",
+"room": "Balcony",
+"px": 778,
+"pz": 966,
+"free": 0.79,
+"look": -159,
+"out": true,
+"ways": [],
+"top": 0.255
+},
+{
+"k": "bs-bedroom-2",
+"home": "B1",
+"room": "Bedroom 2",
+"px": 1060,
+"pz": 312,
+"free": 0.66,
+"look": 42,
+"out": false,
+"ways": [],
+"top": 0.049
+},
+{
+"k": "bs-bedroom-3",
+"home": "B1",
+"room": "Bedroom 3",
+"px": 1031,
+"pz": 690,
+"free": 0.6,
+"look": 124,
+"out": false,
+"ways": [
+[
+"dining",
+-27.7,
+2.1
+],
+[
+"living",
+-30.1,
+5.8
+]
+],
+"top": 0.074
+},
+{
+"k": "bs-dining",
+"home": "B1",
+"room": "Dining room",
+"px": 677,
+"pz": 771,
+"free": 0.75,
+"look": -152,
+"out": false,
+"ways": [
+[
+"toilet-3",
+58.3,
+5.0
+],
+[
+"kitchen",
+-102.6,
+0.9
+],
+[
+"living",
+9.9,
+6.1
+]
+],
+"top": 0.17
+},
+{
+"k": "bs-kitchen",
+"home": "B1",
+"room": "Kitchen",
+"px": 460,
+"pz": 780,
+"free": 0.79,
+"look": -120,
+"out": false,
+"ways": [
+[
+"utility",
+-95.6,
+1.4
+],
+[
+"dining",
+93.5,
+1.6
+]
+],
+"top": 0.248
+},
+{
+"k": "bs-living",
+"home": "B1",
+"room": "Living room",
+"px": 859,
+"pz": 132,
+"free": 0.75,
+"look": -122,
+"out": false,
+"ways": [
+[
+"dining",
+167.9,
+4.5
+]
+],
+"top": 0.165
+},
+{
+"k": "bs-master",
+"home": "B1",
+"room": "Master bedroom",
+"px": 486,
+"pz": 317,
+"free": 0.78,
+"look": -42,
+"out": false,
+"ways": [
+[
+"master-bath",
+-168.4,
+2.7
+],
+[
+"dining",
+141.8,
+5.3
+]
+],
+"top": 0.192
+},
+{
+"k": "bs-master-bath",
+"home": "B1",
+"room": "Master bath",
+"px": 401,
+"pz": 544,
+"free": 0.52,
+"look": -34,
+"out": false,
+"ways": [],
+"top": 0.064
+},
+{
+"k": "bs-toilet-3",
+"home": "B1",
+"room": "Toilet 3",
+"px": 1110,
+"pz": 533,
+"free": 0.46,
+"look": 110,
+"out": false,
+"ways": [
+[
+"dining",
+-85.4,
+3.3
+]
+],
+"top": 0.046
+},
+{
+"k": "bs-utility",
+"home": "B1",
+"room": "Utility",
+"px": 272,
+"pz": 786,
+"free": 0.72,
+"look": -157,
+"out": false,
+"ways": [
+[
+"kitchen",
+96.0,
+0.7
+]
+],
+"top": 0.149
+},
+{
+"k": "dining",
+"home": "A4",
+"room": "Dining room",
+"px": 427,
+"pz": 872,
+"free": 0.79,
+"look": -124,
+"out": false,
+"ways": [
+[
+"bedroom-3",
+107.3,
+4.8
+],
+[
+"kitchen",
+157.7,
+4.9
+],
+[
+"study",
+42.5,
+5.7
+],
+[
+"living",
+36.8,
+4.7
+]
+],
+"top": 0.163
+},
+{
+"k": "drawing",
+"home": "A4",
+"room": "Drawing room",
+"px": 820,
+"pz": 1199,
+"free": 0.81,
+"look": 59,
+"out": false,
+"ways": [
+[
+"study",
+-10.6,
+10.5
+],
+[
+"living",
+-14.1,
+7.9
+]
+],
+"top": 0.258
+},
+{
+"k": "kitchen",
+"home": "A4",
+"room": "Kitchen",
+"px": 520,
+"pz": 1233,
+"free": 0.74,
+"look": -116,
+"out": false,
+"ways": [
+[
+"utility",
+-94.5,
+2.4
+],
+[
+"study",
+8.9,
+10.8
+],
+[
+"dining",
+3.9,
+4.4
+],
+[
+"living",
+11.8,
+8.2
+]
+],
+"top": 0.151
+},
+{
+"k": "living",
+"home": "A4",
+"room": "Living room",
+"px": 687,
+"pz": 545,
+"free": 0.79,
+"look": -28,
+"out": false,
+"ways": [
+[
+"master",
+-69.0,
+2.2
+],
+[
+"bedroom-2",
+49.1,
+2.0
+],
+[
+"bedroom-3",
+164.4,
+5.6
+],
+[
+"study",
+-4.6,
+3.5
+],
+[
+"drawing",
+176.7,
+8.9
+],
+[
+"dining",
+-145.5,
+6.3
+],
+[
+"kitchen",
+-161.2,
+8.8
+]
+],
+"top": 0.247
+},
+{
+"k": "master",
+"home": "A4",
+"room": "Master bedroom",
+"px": 431,
+"pz": 473,
+"free": 0.79,
+"look": -56,
+"out": false,
+"ways": [
+[
+"living",
+94.1,
+1.0
+],
+[
+"master-bath",
+-154.5,
+1.6
+],
+[
+"study",
+98.4,
+3.9
+]
+],
+"top": 0.192
+},
+{
+"k": "master-bath",
+"home": "A4",
+"room": "Master bath",
+"px": 327,
+"pz": 600,
+"free": 0.58,
+"look": -148,
+"out": false,
+"ways": [
+[
+"study",
+52.0,
+5.1
+]
+],
+"top": 0.072
+},
+{
+"k": "sitout",
+"home": "A4",
+"room": "Sit-out",
+"px": 696,
+"pz": 165,
+"free": 0.83,
+"look": 26,
+"out": true,
+"ways": [],
+"top": 0.232
+},
+{
+"k": "study",
+"home": "A4",
+"room": "Study",
+"px": 657,
+"pz": 337,
+"free": 0.85,
+"look": -39,
+"out": false,
+"ways": [
+[
+"bedroom-3",
+166.7,
+8.1
+],
+[
+"bedroom-2",
+117.8,
+3.7
+],
+[
+"master-bath",
+-132.2,
+4.6
+],
+[
+"living",
+4.6,
+1.0
+],
+[
+"drawing",
+175.6,
+11.4
+],
+[
+"dining",
+-168.1,
+6.5
+],
+[
+"kitchen",
+-172.3,
+10.8
+]
+],
+"top": 0.251
+},
+{
+"k": "toilet-3",
+"home": "A4",
+"room": "Toilet 3",
+"px": 923,
+"pz": 725,
+"free": 0.49,
+"look": 44,
+"out": false,
+"ways": [
+[
+"bedroom-3",
+-157.3,
+3.5
+]
+],
+"top": 0.061
+},
+{
+"k": "utility",
+"home": "A4",
+"room": "Utility",
+"px": 259,
+"pz": 1233,
+"free": 0.69,
+"look": -152,
+"out": false,
+"ways": [
+[
+"kitchen",
+105.2,
+0.7
+]
+],
+"top": 0.142
+}
+]

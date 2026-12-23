@@ -17,6 +17,8 @@ WALKS={'estate-towerA':['S01'],'towerA-floorA':['S02'],'floorA-flatA4':['S03a','
   'aw-living-aw-master','aw-dining-aw-bedroom-3','bn-dining-bn-bedroom-2','bs-living-bs-master','aw2-living-aw-dining')},
  # flights to the club house, the rooftop pool and the entrance (Google Flow)
  'estate-club':['fly-estate-club'],'club-pool':['fly-club-pool'],'estate-entry':['fly-estate-entry']}
+G=['club-pickleball']+['entry-'+x for x in('water','pods','loop','garden','kids')] # garden walks
+WALKS.update({g:['fly-'+g+('-alt' if g=='entry-loop' else '')+'-sunset'] for g in G})
 for w in('estate-club','estate-entry'):
     if os.path.exists(f'{V}/fly-{w}-sunset.mp4'):WALKS[w]=[f'fly-{w}-sunset']
 def still(f,P=P):
@@ -49,7 +51,7 @@ def round_(a):
             if os.path.exists(o) and os.path.getmtime(o)>os.path.getmtime(src):continue
             subprocess.run([FF,'-v','error','-y','-i',src,'-vf',f'scale={w}:-2:flags=lanczos'+(',reverse' if r else '')+',format=yuv420p','-an','-r','24','-c:v','libx264','-preset','medium','-crf',str(q),'-threads','4','-movflags','+faststart',o+'.tmp.mp4'],check=True);os.replace(o+'.tmp.mp4',o)
 # day and night films of the flights and glides, one source film per light
-LIT={**{f'floor{h[0]}-flat{h}':f'glide-{h}' for h in[t+str(n) for t in'AB' for n in range(1,7)]},'estate-club':'fly-estate-club','club-pool':'fly-club-pool','estate-entry':'fly-estate-entry',
+LIT={**{g:'fly-'+g for g in G},**{f'floor{h[0]}-flat{h}':f'glide-{h}' for h in[t+str(n) for t in'AB' for n in range(1,7)]},'estate-club':'fly-estate-club','club-pool':'fly-club-pool','estate-entry':'fly-estate-entry',
  'estate-towerA':'fly-estate-towerA','towerA-floorA':'fly-towerA-floorA','estate-towerB':'fly-estate-towerB','towerB-floorB':'fly-towerB-floorB',
  **{n:'fly-'+n for n in('study-sitout','aw-dining-aw-balcony','bs-dining-bs-balcony','bn-dining-bn-balcony')}}
 def enc(src,o,w,q,r):
@@ -88,6 +90,8 @@ if 'clips' in what:
         for r in p.map(walk,WALKS.items()):r and (manifest(),print(r,flush=True))
 if 'flights' in what:
     for n in('estate-club','club-pool','estate-entry'):print(walk((n,WALKS[n])),flush=True)
+if 'gardens' in what:
+    with ThreadPoolExecutor(2) as p:list(p.map(lambda j:lit(j) if j[1] else walk((j[0],WALKS[j[0]])),[(g,l) for g in G for l in('','day','night')]))
 if 'lit' in what:
     with ThreadPoolExecutor(2) as p:list(p.map(lit,[(n,l) for n in LIT for l in('day','night')]))
 if 'rounds' in what:

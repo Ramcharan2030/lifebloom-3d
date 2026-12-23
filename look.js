@@ -11,13 +11,16 @@ export function makeLook(canvas,ways,{calm}){
   const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return false
   gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0)
   U=Object.fromEntries(['a','b','mixb','t','y','x'].map(n=>[n,gl.getUniformLocation(prog,n)]))
-  tex=[0,1].map(i=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array(3));for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t})
+  tex=[0,1].map(i=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t})
   gl.uniform1i(U.a,0);gl.uniform1i(U.b,1);return true}
  let ready=null;const ok=()=>ready??(ready=start())
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;api.close();canvas.dispatchEvent(new Event('lost'))});canvas.addEventListener('webglcontextrestored',()=>{ready=null})
- async function load(src){const i=new Image;i.src=src;await i.decode();return i}
- function put(n,img){gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,tex[n]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);img.removeAttribute('src')} // the picture now lives on the canvas: let its decoded copy go at once
- const drop=n=>{gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,tex[n]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array(3))}
+ // pictures are fetched and unpacked away from the main thread, so nothing freezes; one can be made ready before it is needed
+ const early=new Map,get=async src=>{const r=await fetch(src);if(!r.ok)throw Error(r.status);return createImageBitmap(await r.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'})}
+ const load=src=>{const p=early.get(src)||get(src);early.delete(src);return p}
+ const clear=()=>{for(const p of early.values())p.then(b=>b.close()).catch(()=>{});early.clear()}
+ function put(n,img){gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,tex[n]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);img.close()} // the picture now lives on the canvas: let its unpacked copy go at once
+ const drop=n=>{gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,tex[n]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))}
  function size(){const r=Math.min(devicePixelRatio||1,2),w=Math.round(canvas.clientWidth*r),h=Math.round(canvas.clientHeight*r);if(w&&h&&(canvas.width!==w||canvas.height!==h)){canvas.width=w;canvas.height=h}}
  function draw(){if(!ready||!canvas.clientHeight)return;size();const tv=Math.tan(fov*RAD/2),th=tv*canvas.width/canvas.height,cy=Math.cos(yaw*RAD),sy=Math.sin(yaw*RAD),cp=Math.cos(pitch*RAD),sp=Math.sin(pitch*RAD)
   gl.viewport(0,0,canvas.width,canvas.height);gl.uniform1f(U.mixb,mixb);gl.uniform2f(U.t,th,tv);gl.uniform2f(U.y,cy,sy);gl.uniform2f(U.x,cp,sp);gl.drawArrays(gl.TRIANGLES,0,3)
@@ -54,11 +57,13 @@ export function makeLook(canvas,ways,{calm}){
  // a doorway reached with Tab turns the view towards it
  ways.addEventListener('focusin',e=>{const d=doors.find(d=>d.el===e.target);if(d&&e.target.matches(':focus-visible')){ways.scrollTo?.(0,0);yaw=d.lon;pitch=clamp(d.lat,-20,20);vy=vp=0;wake()}})
  const api={home:0,get open(){return open},get at(){return {yaw,pitch,fov,mixb,held}},
-  async show(src,{start,tilt=-4,zoom=66,ways:list,name,first}){const id=++job;if(!ok())return false;let img;try{img=await load(src)}catch{return false}if(id!==job||!ready)return false
+  async show(src,{start,tilt=-4,zoom=66,ways:list,name,first}){const id=++job;if(!ok())return false;let img;try{img=await load(src)}catch{return false}if(id!==job||!ready){img.close();return false}
    drop(1);put(0,img);cur=0;mixb=0;fading=0;still();yaw=api.home=start;pitch=tilt;fov=zoom;vy=vp=0;onfirst=first;ways.innerHTML='';doors=list.map(([lon,lat,el])=>{ways.append(el);return {lon,lat,el}})
    canvas.setAttribute('aria-label',`${name}, all around. Drag, or use the arrow keys, to turn.`);open=true;draw();stage.classList.add('looking');last=performance.now();wake();return true},
   glide(b,ms){still();if(!open)return Promise.resolve();vy=vp=0;b=[yaw+(((b[0]-yaw)%360+540)%360-180),b[1],b[2]];return new Promise(done=>{ease={a:[yaw,pitch,fov],b,ms,t:performance.now(),done};last=performance.now();wake()})},
   quiet(){ways.innerHTML='';doors=[]},
-  async relight(src){const id=++job;let img;try{img=await load(src)}catch{return false}if(id!==job||!open||!ready)return false;const n=mixb>.5?0:1;mixb=n?0:1;put(n,img);if(calm){mixb=n;draw()}else{fading=n?1:-1;last=performance.now();wake()}return true},
+  warm(){ok()}, // start the viewer while nothing moves
+  prepare(src){if(early.has(src)||!ok())return;clear();const p=get(src);p.catch(()=>early.delete(src));early.set(src,p)},
+  async relight(src){const id=++job;let img;try{img=await load(src)}catch{return false}if(id!==job||!open||!ready){img.close();return false}const n=mixb>.5?0:1;mixb=n?0:1;put(n,img);if(calm){mixb=n;draw()}else{fading=n?1:-1;last=performance.now();wake()}return true},
   close(){job++;still();if(!open)return;open=false;held=false;pts.clear();keys.clear();stage.classList.remove('looking','turning');ways.innerHTML='';doors=[]}}
  return api}

@@ -51,13 +51,13 @@ const large={
 export const INTRO={'':large,'aw-':{...large,...west},'bs-':{...large,...compact},'bn-':{...large,...compact},'a5-dining':'Beside the kitchen, with a wide window.','a6-drawing':'The first room beside the entrance, with a door to the side balcony.','aw2-living':'A long room with a glass door to a balcony at the far end.','aw-bedroom-2':'A double bedroom with a glass door to a side balcony.'}
 // The club house and gardens. Facts are from the brochure and its master plan; "plan" marks a picture drawn from the plan because the brochure shows none.
 export const PLACES={
- club:{n:'Club house',at:'30,000 sft',t:'A retreat for work, play, connection and calm. It has a ground floor and four levels above, with a pool on the roof.',f:[['Size','30,000 sft'],['Levels','Ground + 4']],shape:[[111,666],[121,649],[171,642],[172,625],[194,613],[268,613],[280,623],[279,641],[287,652],[289,697],[286,732],[283,776],[114,787],[110,725]],ways:[['pool',735,205]],
+ club:{n:'Club house',at:'30,000 sft',t:'A retreat for work, play, connection and calm. It has a ground floor and four levels above, with a pool on the roof.',f:[['Size','30,000 sft'],['Levels','Ground + 4']],shape:[[111,666],[121,649],[171,642],[172,625],[194,613],[268,613],[280,623],[279,641],[287,652],[289,697],[286,732],[283,776],[114,787],[110,725]],ways:[['pool',735,205],['pickleball',235,770]],
   l:['Swimming pool','Sky lounge','Gym','Yoga and aerobics','Squash court','2 badminton courts','Indoor games','Activity lounge','Multipurpose hall','Visitors lounge','6 guest rooms','Open terrace']},
  pool:{n:'Rooftop pool',at:'Club house',in:'club',t:'A swimming pool on the club house roof, beside the sky lounge and under a curved canopy.'},
- pickleball:{n:'Pickleball court',at:'By the club house',t:'An outdoor court set in a lawn, with a small pavilion beside it.',plan:1},
- entry:{n:'Main entry',at:'30 m road',t:'A wide canopy with a warm wood ceiling, white columns and a security pavilion.',shape:[[776,657],[845,691],[843,703],[826,718],[784,706],[777,690]]},
- water:{n:'Water feature',at:'Tower A',t:'A pool beside Tower A, facing the main entry.',plan:1},
- pods:{n:'Work pods',at:'Corner garden',t:'Two round shaded pods in the corner garden, for quiet work or a rest.'},
- loop:{n:'Walking loop',at:'Around the towers',t:'A walking path between palms and planting beside the towers.'},
- garden:{n:'Courtyard garden',at:'Between the walls',t:'A gravel path through frangipani, ferns and flowers.'},
- kids:{n:'Kids’ play',at:'Tower A',t:'An outdoor play court beside Tower A, with grass mounds around it.',plan:1}}
+ pickleball:{n:'Pickleball court',at:'By the club house',in:'club',t:'An outdoor court set in a lawn, with a small pavilion beside it.',plan:1},
+ entry:{n:'Main entry',at:'30 m road',t:'A wide canopy with a warm wood ceiling, white columns and a security pavilion.',ways:[['garden',225,690],['water',360,800],['kids',500,690],['loop',640,800],['pods',780,690]],shape:[[776,657],[845,691],[843,703],[826,718],[784,706],[777,690]]},
+ water:{n:'Water feature',at:'Tower A',in:'entry',t:'A pool beside Tower A, facing the main entry.',plan:1},
+ pods:{n:'Work pods',at:'Corner garden',in:'entry',t:'Two round shaded pods in the corner garden, for quiet work or a rest.'},
+ loop:{n:'Walking loop',at:'Around the towers',in:'entry',t:'A walking path between palms and planting beside the towers.'},
+ garden:{n:'Courtyard garden',at:'Between the walls',in:'entry',t:'A gravel path through frangipani, ferns and flowers.'},
+ kids:{n:'Kids’ play',at:'Tower A',in:'entry',t:'An outdoor play court beside Tower A, with grass mounds around it.',plan:1}}

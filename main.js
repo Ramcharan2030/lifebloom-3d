@@ -32,7 +32,7 @@ for(const [c,q] of Object.entries(M.rounds||{})){const [a,b]=q.rooms;WALK.set(a+
 const own=w=>w.g||w.l?.includes(time),file=w=>w.g||(own(w)&&time!=='sunset')?`${w.f}-${time}`:w.f,lens=()=>2*Math.atan(Math.tan(33*Math.PI/180)*pan.clientHeight/world.clientHeight)*180/Math.PI
 const leg=(a,b)=>WALK.get(a+'>'+b)
 // two walks may be joined, but only through a picture that belongs to this home
-function legs(a,b){const d=leg(a,b);if(d)return [d];const mine=new Set(rooms(S).map(r=>SLUG[r.n]&&shot(S,SLUG[r.n])));for(const w of WALK.values())if(w.from===a&&!w.back&&!w.g&&(/^(estate|tower|floor|flat)/.test(w.to)||mine.has(w.to))){const e=leg(w.to,b);if(e&&!e.back&&!e.g)return [w,e]}return null}
+function legs(a,b,s=S){const d=leg(a,b);if(d)return [d];if(a==='estate'&&place(b)){const m=PLACES[b].in,p=m&&leg(a,m),q=m&&leg(m,b);return p&&q?[p,q]:null}if(b==='estate'&&place(a)){const m=PLACES[a].in,p=m&&leg(a,m),q=m&&leg(m,b);return p&&q?[p,q]:null}const mine=new Set(rooms(s).map(r=>SLUG[r.n]&&shot(s,SLUG[r.n])));for(const w of WALK.values())if(w.from===a&&!w.back&&!w.g&&(/^(estate|tower|floor|flat)/.test(w.to)||mine.has(w.to))){const e=leg(w.to,b);if(e&&!e.back&&!e.g)return [w,e]}return null}
 
 // ---------- pictures
 const small=()=>world.clientWidth*Math.min(devicePixelRatio,2)<1150
@@ -43,19 +43,31 @@ async function show(p,fade=true){ // swap the still photo, cross-fading when ask
  next.src=q.src;next.className=q.grade;await next.decode().catch(()=>{});if(id!==show.id)return
  next.classList.add('on');await wait(calm?0:460);if(id!==show.id)return
  still.src=q.src;still.className=q.grade;await still.decode().catch(()=>{});if(id===show.id){next.style.transition='none';next.classList.remove('on');next.offsetWidth;next.style.transition=''}}
-const store=new Map
-function clip(f){if(store.has(f))return store.get(f);const p=fetch(`media/clip/${f}${small()?'-s':''}.mp4`).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()}).then(b=>URL.createObjectURL(b));p.catch(()=>store.delete(f));store.set(f,p)
- while(store.size>10){const [k,v]=store.entries().next().value;store.delete(k);v.then(u=>setTimeout(()=>URL.revokeObjectURL(u),20000)).catch(()=>{})}return p}
+// A film that is already here plays from memory. Otherwise it plays while it is still arriving, and the quiet preloading stops so that it gets the whole line.
+const store=new Map,queue=[];let busy=null,speed=(navigator.connection?.downlink||8) // Mbit/s
+const lite=()=>small()||navigator.connection?.saveData||speed<5.5,path=f=>`media/clip/${f}${lite()?'-s':''}.mp4`
+function preload(list){queue.length=0;queue.push(...list.map(path).filter(u=>!store.has(u)&&busy?.u!==u));if(busy&&!list.map(path).includes(busy.u))busy.c.abort();pump()}
+async function pump(){if(busy||!queue.length)return;const u=queue.shift(),c=new AbortController,job=busy={u,c},t=performance.now()
+ try{const r=await fetch(u,{signal:c.signal,priority:'low'});if(!r.ok)throw 0;const b=await r.blob(),s=(performance.now()-t)/1000;if(b.size>3e5&&s>.08)speed=speed*.5+b.size*8/1e6/s*.5
+  store.set(u,URL.createObjectURL(b));while(store.size>12){const [k,v]=store.entries().next().value;store.delete(k);setTimeout(()=>{if(va.src!==v&&vb.src!==v)URL.revokeObjectURL(v)},20000)}}catch{}
+ if(busy===job)busy=null;pump()}
+function soon(f){const u=path(f);if(store.has(u)||busy?.u===u)return;queue.unshift(u);if(busy){busy.c.abort()}else pump()} // the visitor points at it: get this one first
+const quiet=()=>{queue.length=0;busy?.c.abort();busy=null}
+function source(f){const w=path(f),u=[w,`media/clip/${f}.mp4`,`media/clip/${f}-s.mp4`].find(x=>store.has(x))||w,b=store.get(u);if(b){store.delete(u);store.set(u,b);return b}quiet();return u}
+// enough has arrived to play to the end without a pause
+function enough(v,id){return new Promise((r,x)=>{const t=performance.now(),k=setInterval(()=>{const n=(performance.now()-t)/1000,D=v.duration,L=v.buffered.length?v.buffered.end(v.buffered.length-1):0;if(id!==trip)return go(r)
+  if(v.error)return go(()=>x(Error('video')));if(n>14)return go(()=>x(Error('slow')))
+  if(D&&v.readyState>=3&&(L>=D-.1||n>.15&&L>.6&&(D-L)/(L/n)<D/v.playbackRate*.8||n>7))go(r)},40),go=f=>{clearInterval(k);f()}})}
 const [va,vb]=[$('#va'),$('#vb')];let live=null
 // ends with the film. A film that stands still for 1.5 s is asked to go on, after 4 s it is given up and the caller cross-fades
 function ending(v,id){return new Promise((r,x)=>{let at=-1,t=performance.now();const src=v.src,stop=f=>{clearInterval(k);f()}
- const k=setInterval(()=>{const n=performance.now();if(id!==trip||v.src!==src||v.ended)return stop(r);if(document.hidden||v.currentTime!==at){at=v.currentTime;t=n;return}if(n-t>4000)stop(()=>x(Error('stalled')));else if(n-t>1500)v.play().catch(()=>{})},250)
+ const k=setInterval(()=>{const n=performance.now();if(id!==trip||v.src!==src||v.ended)return stop(r);if(document.hidden||v.currentTime!==at){at=v.currentTime;t=n;return}if(n-t>6000)stop(()=>x(Error('stalled')));else if(n-t>1500)v.play().catch(()=>{})},250)
  v.onended=()=>stop(r);v.onerror=()=>stop(()=>x(Error('video')))})}
 async function film(list,id,ready){ // play the legs back to back; false means the caller should cross-fade instead
  const slow=setTimeout(()=>{if(id===trip)$('#wait').hidden=false},700)
  try{for(let i=0;i<list.length;i++){
-  const v=live===va?vb:va,url=await Promise.race([clip(file(list[i])),wait(12000).then(()=>{throw Error('slow')})]);if(id!==trip)return true;if(list[i+1])clip(file(list[i+1]));if(!i)await ready;if(id!==trip)return true
-  const g=list[i].g;v.className=own(list[i])||time==='sunset'?'':'grade-'+time;v.onloadedmetadata=()=>{v.playbackRate=g?clamp(v.duration/6,1,1.5):clamp(v.duration/5,1.2,2)};v.src=url
+  const v=live===va?vb:va,url=source(file(list[i])),g=list[i].g
+  v.className=own(list[i])||time==='sunset'?'':'grade-'+time;v.onloadedmetadata=()=>{v.playbackRate=1.25};v.preload='auto';v.src=url;await Promise.all([enough(v,id),i?0:ready]);if(id!==trip)return true;if(list[i+1])preload([file(list[i+1])]);else if(round(list[i].to))look.prepare(panoOf(list[i].to))
   const shown=new Promise(r=>'requestVideoFrameCallback' in v?v.requestVideoFrameCallback(r):v.addEventListener('playing',r,{once:true})),over=ending(v,id);over.catch(()=>{})
   await Promise.race([v.play().then(()=>shown),over]);if(id!==trip){return true}
   clearTimeout(slow);$('#wait').hidden=true;$('#skip').hidden=false;v.style.zIndex=1;if(live)live.style.zIndex=0;v.classList.add('on');const old=live;live=v;leave();if(old)setTimeout(()=>{if(live!==old)old.className=''},80)
@@ -76,7 +88,7 @@ const mid=p=>p.reduce((a,b)=>[a[0]+b[0]/p.length,a[1]+b[1]/p.length],[0,0])
 async function go(to,{push=true,key=false}={}){
  const from=S,a=photo(from),b=photo(to),id=++trip;S=to;if(push&&hash(to)!==location.hash)history.pushState(null,'',hash(to))
  const l=a!==b&&!calm?legs(a,b):null,g=l?.[0].g&&look.open&&look.of===a?l[0].g:null;let ready
- untag();if(g){look.quiet();$('#hint').hidden=true;const y=Math.abs(((g.a[0]-look.at.yaw)%360+540)%360-180);ready=look.glide([...g.a,lens()],clamp(260+y*6,300,1100))}else leave();stage.classList.add('moving');$('#skip').hidden=true;panel();if(key)$('#name').focus({preventScroll:true})
+ untag();if(g){look.quiet();$('#hint').hidden=true;const y=Math.abs(((g.a[0]-look.at.yaw)%360+540)%360-180);ready=look.glide([...g.a,lens()],clamp(260+y*3.5,280,750))}else leave();stage.classList.add('moving');$('#skip').hidden=true;panel();if(key)$('#name').focus({preventScroll:true})
  if(to.view==='floor'&&from.view==='tower'&&!calm){stage.classList.remove('moving');light(String(to.floor));await wait(420);if(id!==trip)return;stage.classList.add('moving')}
  if(a!==b){zoom(null);let ok=false;if(l)ok=await film(l,id,ready);if(id!==trip)return
   if(ok&&l.at(-1).g){await show(b,false);if(id!==trip)return;await arrive(l.at(-1).g.b);if(id!==trip)return;await wait(480);if(id!==trip)return;curtain()
@@ -91,8 +103,8 @@ async function go(to,{push=true,key=false}={}){
 function arrive(view){$('#skip').hidden=true;$('#wait').hidden=true;marks();stage.classList.remove('moving');const round=turn(view)
  zoom(null)
  const p=photo(S),alt=$('#name').textContent;still.alt=S.view==='estate'?'Myscape Palma: two white towers above a green district':`${alt}, seen in the photo`
- clearTimeout(arrive.t);arrive.t=setTimeout(()=>{for(const q of kids())clip(q).catch(()=>{})},600);return round}
-const kids=()=>{if(calm)return [];const p=photo(S),b=before(S),l=[...WALK.values()].filter(w=>w.from===p&&!w.back&&S.view!=='floor').slice(0,3).map(file),e=b&&leg(p,photo(b));return e?[...l,file(e)]:l}
+ clearTimeout(arrive.t);arrive.t=setTimeout(()=>{preload(kids());if(!look.open&&S.view!=='estate')look.warm()},250);return round}
+const kids=()=>{if(calm)return [];const p=photo(S),b=before(S),l=[...WALK.values()].filter(w=>w.from===p&&!w.back&&S.view!=='floor').slice(0,6).map(file),e=b&&leg(p,photo(b));return e?[...l,file(e)]:l}
 $('#skip').onclick=async()=>{const id=++trip;await show(photo(S),false);if(id!==trip)return;curtain();zoom(null);aim(photo(S),false);arrive()}
 
 // ---------- things to click on the photo
@@ -121,7 +133,7 @@ function pin(x,y,label,k,arrow){const b=document.createElement('button');b.type=
  const W=world.clientWidth,cut=upright.matches?0:Math.max(0,(W-pan.clientWidth)/2),h=b.offsetWidth/2+14;b.style.left=clamp(x/1000*W,cut+h,W-cut-h)+'px'}
 // ---------- rooms you can turn around in.  The flat photo stays underneath, so any failure just leaves the photo
 const look=makeLook($('#look'),$('#ways'),{calm}),round=p=>S.view==='room'&&PANOS[p]&&M.panos?.includes(p+'-sunset')
-const around=p=>{const t=M.panos.includes(`${p}-${time}`)?time:'sunset';$('#look').className=t===time?'':'grade-'+time;return `media/pano/${p}-${t}${small()?'-s':''}.avif`}
+const panoOf=p=>`media/pano/${p}-${M.panos.includes(`${p}-${time}`)?time:'sunset'}${small()?'-s':''}.avif`,around=p=>{$('#look').className=M.panos.includes(`${p}-${time}`)?'':'grade-'+time;return panoOf(p)}
 let seen=false
 async function turn(view){const p=photo(S);if(!round(p)||look.open)return;const id=trip,mine=new Set(rooms(S).map(r=>SLUG[r.n]))
  const doors=PANOS[p].ways.filter(w=>mine.has(w[0])).map(([r,x,y])=>{const b=document.createElement('button');b.type='button';b.className='pin';b.dataset.k=r;b.innerHTML=ARROW+`<span>${NAME[r]}</span>`;return [x,y,b]})
@@ -130,15 +142,17 @@ function leave(){look.close();$('#hint').hidden=true}
 $('#look').addEventListener('lost',()=>{$('#hint').hidden=true})
 $('#ways').addEventListener('focusin',e=>light(e.target.dataset.k))
 
+const next2=k=>place(k)&&/^(estate|place)$/.test(S.view)?{...S,view:'place',place:k}:S.view==='place'?null:S.view==='estate'?{...S,view:'tower',tower:k}:S.view==='tower'?{...S,view:'floor',floor:+k}:S.view==='floor'?{...S,view:'flat',flat:+k}:NAME[k]?{...S,view:'room',room:k}:null
 function pick(k,key){ // one meaning for photo, pins and panel
- const t=place(k)&&/^(estate|place)$/.test(S.view)?{...S,view:'place',place:k}:S.view==='place'?null:S.view==='estate'?{...S,view:'tower',tower:k}:S.view==='tower'?{...S,view:'floor',floor:+k}:S.view==='floor'?{...S,view:'flat',flat:+k}:NAME[k]?{...S,view:'room',room:k}:null
- if(t&&hash(t)!==hash(S))go(t,{key})}
+ const t=next2(k);if(t&&hash(t)!==hash(S))go(t,{key})}
+// the films a click on this button would need
+function ahead(k,n){const t=n?{...S,view:'flat',flat:+n,room:null}:S.view==='room'?NAME[k]&&{...S,room:k}:next2(k);if(!t)return;const a=photo(S),b=photo(t),l=a!==b&&legs(a,b,t);if(l)for(const w of [...l].reverse())soon(file(w))}
 function light(k){for(const e of $$('#hot path,.pin,#menu [data-k]'))e.classList.toggle('on',k!=null&&e.dataset.k===String(k))}
 const untag=()=>{tag.classList.remove('on');light(null)}
 stage.addEventListener('pointermove',e=>{const k=e.target.closest?.('[data-k]')?.dataset.k;if(!k||e.pointerType==='touch'||stage.classList.contains('moving')){if(tag.classList.contains('on'))untag();return}
  light(k);const q=marks.l?.[k];if(!q||S.view==='room'||S.view==='place'){tag.classList.remove('on');return}
  tag.innerHTML=q[2]+(q[3]?`<small>${q[3]}</small>`:'');const r=stage.getBoundingClientRect(),w=tag.offsetWidth,x=clamp(e.clientX-r.left+18,8,r.width-w-8),y=clamp(e.clientY-r.top+20,8,r.height-tag.offsetHeight-8);tag.style.transform=`translate(${x}px,${y}px)`;tag.classList.add('on')
- if(k!==light.k){light.k=k;const c=S.view==='estate'?`estate-tower${k}`:S.view==='floor'?`floor${S.tower}-flat${S.tower}${k}`:null;if(c&&M.clips[c]&&!calm)clip(file({f:c,l:M.clips[c].lights})).catch(()=>{})}})
+ if(k!==light.k){light.k=k;const c=S.view==='estate'?`estate-tower${k}`:S.view==='floor'?`floor${S.tower}-flat${S.tower}${k}`:null;if(c&&M.clips[c]&&!calm)soon(file({f:c,l:M.clips[c].lights}))}})
 stage.addEventListener('pointerleave',untag)
 stage.addEventListener('click',e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return
  pick(k,e.detail===0)})
@@ -166,7 +180,7 @@ $('#menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if('plan' in b.dataset)return plan();if(b.dataset.step){S={...S,floor:clamp(S.floor+ +b.dataset.step,1,33)};history.replaceState(null,'',hash(S));const o=b.dataset.step;panel();($(`[data-step="${o}"]:not(:disabled)`)||$('[data-step]:not(:disabled)')).focus({preventScroll:true});return}
  if(b.dataset.flat){if(S.view==='floor'||+b.dataset.flat!==S.flat)go({...S,view:'flat',flat:+b.dataset.flat,room:null},{key});return}
  const k=b.dataset.k;if(S.view==='room'){if(k!==S.room)go({...S,room:k},{key})}else pick(k,key)})
-for(const ev of ['pointerover','focusin'])$('#menu').addEventListener(ev,e=>{const b=e.target.closest('button');light(b?.dataset.k??b?.dataset.flat??null)})
+for(const ev of ['pointerover','focusin'])$('#menu').addEventListener(ev,e=>{const b=e.target.closest('button');light(b?.dataset.k??b?.dataset.flat??null);if(b&&!calm&&!stage.classList.contains('moving')){clearTimeout(ahead.t);ahead.t=setTimeout(()=>{if(!stage.classList.contains('moving'))ahead(b.dataset.k,b.dataset.flat)},90)}})
 $('#menu').addEventListener('pointerleave',()=>light(null))
 pins.addEventListener('focusin',e=>light(e.target.dataset.k))
 $('#path').addEventListener('click',e=>{const h=e.target.closest('[data-up]')?.dataset.up;if(h)go(parse(h),{key:e.detail===0})})
@@ -179,7 +193,7 @@ $('#plan').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentT
 
 // ---------- time of day
 $('#light').insertAdjacentHTML('beforeend',['day','sunset','night'].map(t=>`<label><input type="radio" name="light" value="${t}"${t===time?' checked':''}><span>${t[0].toUpperCase()+t.slice(1)}</span></label>`).join(''))
-$('#light').addEventListener('change',e=>{time=e.target.value;if(stage.classList.contains('moving'))return;show(photo(S));if(look.open)look.relight(around(photo(S)));else turn()})
+$('#light').addEventListener('change',e=>{time=e.target.value;if(stage.classList.contains('moving'))return;preload(kids());show(photo(S));if(look.open)look.relight(around(photo(S)));else turn()})
 
 let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{size();if(!stage.classList.contains('moving'))arrive()},80)})
 S=parse(location.hash);panel();size();await show(photo(S),false);aim(photo(S),false);arrive();document.body.dataset.ready=1;window.__s=()=>({...S,time,trip,look:look.open&&look.at})

@@ -1,5 +1,5 @@
 import {FLATS} from './flats.js'
-import {SHAPES,DOORS,INTRO,SLUG,HOMES,THROUGH,PLACES} from './data.js'
+import {SHAPES,DOORS,INTRO,SLUG,HOMES,THROUGH,PLACES,AVAILABILITY,SAMPLE} from './data.js'
 import {PANOS} from './panos.js'
 import {makeLook} from './look.js'
 const M=await fetch('media/media.json').then(r=>r.json())
@@ -114,17 +114,17 @@ function marks(){let l=[],cls='';pins.innerHTML=''
  else if(S.view==='tower')l=Object.entries(SHAPES['tower'+S.tower]).map(([f,p])=>[f,p,'Floor '+f])
  else if(S.view==='floor'){l=Object.entries(SHAPES['floor'+S.tower]).map(([n,p])=>[n,p,'Flat '+n,`${FLATS[S.tower+n].facing} facing, ${sft(FLATS[S.tower+n].carpet)}`]);cls='outline'}
  else if(S.view==='flat'){l=rooms(S).map(r=>[SLUG[r.n]||r.n,r.p,r.n,r.d]);}
- hot.setAttribute('class',cls);hot.innerHTML=l.map(([k,p])=>`<path data-k="${k}" d="${d(p)}"/>`).join('');marks.l=Object.fromEntries(l.map(q=>[q[0],q]))
- if(S.view==='estate')for(const [t,p] of Object.entries(SHAPES.estate)){const c=mid(p),y=Math.min(...p.map(q=>q[1]));pin(c[0],y-34,'Tower '+t,t)}
+ hot.setAttribute('class',cls);hot.innerHTML=l.map(([k,p])=>`<path data-k="${k}"${tint(k)} d="${d(p)}"/>`).join('');marks.l=Object.fromEntries(l.map(q=>[q[0],q]))
+ if(S.view==='estate')for(const [t,p] of Object.entries(SHAPES.estate)){const c=mid(p),y=Math.min(...p.map(q=>q[1]));pin(c[0],y-34,'Tower '+t+(on?`, ${count(t).open} open`:''),t)}
  if(S.view==='estate')for(const k of places().filter(k=>PLACES[k].shape)){const c=mid(PLACES[k].shape);if(inside(c[0]))pin(c[0],Math.min(...PLACES[k].shape.map(q=>q[1]))-36,PLACES[k].n,k)}
  if(S.view==='place')for(const [k,x,y] of PLACES[S.place].ways||[])if(place(k)&&inside(x))pin(x,y,PLACES[k].n,k,true)
  if(S.view==='floor')for(const [n,p] of Object.entries(SHAPES['floor'+S.tower])){const c=mid(p);pin(c[0],c[1],n,n)}
  if(S.view==='room')for(const [r,x,y] of DOORS[photo(S)]||[])pin(x,y,NAME[r],r,true)
  if(S.view==='room')part()}
 function part(){ // labels that land on each other, or on the back button, move to the nearest free height
- const H=world.clientHeight,cut=Math.max(0,(H-pan.clientHeight)/2),up=upright.matches,o=world.getBoundingClientRect(),q=$('#back').getBoundingClientRect(),gap=8,free=[]
+ const H=world.clientHeight,cut=Math.max(0,(H-pan.clientHeight)/2),up=upright.matches,o=world.getBoundingClientRect(),q=$('#back').getBoundingClientRect(),gap=8,free=[],w=$('#full').getBoundingClientRect()
  const box=(b,y)=>{const x=parseFloat(b.style.left),w=b.offsetWidth/2,h=b.offsetHeight/2;return [x-w,y-h,x+w,y+h]},hit=(a,b)=>a[0]<b[2]+gap&&b[0]<a[2]+gap&&a[1]<b[3]+gap&&b[1]<a[3]+gap
- if(!up)free.push([q.left-o.left,q.top-o.top,q.right-o.left,q.bottom-o.top])
+ if(!up)for(const e of [q,w])free.push([e.left-o.left,e.top-o.top,e.right-o.left,e.bottom-o.top])
  for(const b of [...pins.children].sort((a,b)=>a.offsetTop-b.offsetTop)){const h=b.offsetHeight/2+10,y=clamp(parseFloat(b.style.top)/100*H,cut+h,H-cut-h);let to=y
   for(let i=0;i<=H;i+=4){const c=[y+i,y-i].find(v=>v>=cut+h&&v<=H-cut-h&&!free.some(f=>hit(box(b,v),f)));if(c!==undefined){to=c;break}}
   b.style.top=to+'px';free.push(box(b,to))}}
@@ -133,7 +133,7 @@ function pin(x,y,label,k,arrow){const b=document.createElement('button');b.type=
  const W=world.clientWidth,cut=upright.matches?0:Math.max(0,(W-pan.clientWidth)/2),h=b.offsetWidth/2+14;b.style.left=clamp(x/1000*W,cut+h,W-cut-h)+'px'}
 // ---------- rooms you can turn around in.  The flat photo stays underneath, so any failure just leaves the photo
 const look=makeLook($('#look'),$('#ways'),{calm}),round=p=>S.view==='room'&&PANOS[p]&&M.panos?.includes(p+'-sunset')
-const panoOf=p=>`media/pano/${p}-${M.panos.includes(`${p}-${time}`)?time:'sunset'}${small()?'-s':''}.avif`,around=p=>{$('#look').className=M.panos.includes(`${p}-${time}`)?'':'grade-'+time;return panoOf(p)}
+const panoOf=p=>`media/pano/${p}-${M.panos.includes(`${p}-${time}`)?time:'sunset'}${small()||upright.matches?'-s':''}.avif`,around=p=>{$('#look').className=M.panos.includes(`${p}-${time}`)?'':'grade-'+time;return panoOf(p)}
 let seen=false
 async function turn(view){const p=photo(S);if(!round(p)||look.open)return;const id=trip,mine=new Set(rooms(S).map(r=>SLUG[r.n]))
  const doors=PANOS[p].ways.filter(w=>mine.has(w[0])).map(([r,x,y])=>{const b=document.createElement('button');b.type='button';b.className='pin';b.dataset.k=r;b.innerHTML=ARROW+`<span>${NAME[r]}</span>`;return [x,y,b]})
@@ -146,41 +146,70 @@ const next2=k=>place(k)&&/^(estate|place)$/.test(S.view)?{...S,view:'place',plac
 function pick(k,key){ // one meaning for photo, pins and panel
  const t=next2(k);if(t&&hash(t)!==hash(S))go(t,{key})}
 // the films a click on this button would need
-function ahead(k,n){const t=n?{...S,view:'flat',flat:+n,room:null}:S.view==='room'?NAME[k]&&{...S,room:k}:next2(k);if(!t)return;const a=photo(S),b=photo(t),l=a!==b&&legs(a,b,t);if(l)for(const w of [...l].reverse())soon(file(w))}
+function ahead(k,n){const t=n?{...S,view:'flat',flat:+n,room:null}:S.view==='room'?NAME[k]&&{...S,room:k}:next2(k);if(!t||t.view!=='place'&&!SHAPES.rooms[t.tower+t.flat])return;const a=photo(S),b=photo(t),l=a!==b&&legs(a,b,t);if(l)for(const w of [...l].reverse())soon(file(w))}
 function light(k){for(const e of $$('#hot path,.pin,#menu [data-k]'))e.classList.toggle('on',k!=null&&e.dataset.k===String(k))}
 const untag=()=>{tag.classList.remove('on');light(null)}
 stage.addEventListener('pointermove',e=>{const k=e.target.closest?.('[data-k]')?.dataset.k;if(!k||e.pointerType==='touch'||stage.classList.contains('moving')){if(tag.classList.contains('on'))untag();return}
  light(k);const q=marks.l?.[k];if(!q||S.view==='room'||S.view==='place'){tag.classList.remove('on');return}
- tag.innerHTML=q[2]+(q[3]?`<small>${q[3]}</small>`:'');const r=stage.getBoundingClientRect(),w=tag.offsetWidth,x=clamp(e.clientX-r.left+18,8,r.width-w-8),y=clamp(e.clientY-r.top+20,8,r.height-tag.offsetHeight-8);tag.style.transform=`translate(${x}px,${y}px)`;tag.classList.add('on')
+ tag.innerHTML=q[2]+(q[3]?`<small>${q[3]}</small>`:'')+(says(k)?`<small>${says(k)}</small>`:'');const r=stage.getBoundingClientRect(),w=tag.offsetWidth,x=clamp(e.clientX-r.left+18,8,r.width-w-8),y=clamp(e.clientY-r.top+20,8,r.height-tag.offsetHeight-8);tag.style.transform=`translate(${x}px,${y}px)`;tag.classList.add('on')
  if(k!==light.k){light.k=k;const c=S.view==='estate'?`estate-tower${k}`:S.view==='floor'?`floor${S.tower}-flat${S.tower}${k}`:null;if(c&&M.clips[c]&&!calm)soon(file({f:c,l:M.clips[c].lights}))}})
 stage.addEventListener('pointerleave',untag)
 stage.addEventListener('click',e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return
  pick(k,e.detail===0)})
 
+// ---------- which flats are open to book
+const WORD={open:'Open to book',booked:'Booked',taken:'Taken'},SAME={open:'open',available:'open',booked:'booked',reserved:'booked',taken:'taken',sold:'taken'}
+const list=AVAILABILITY
+let units=new Map,on=false;const hidden=new Set
+const of=(t,f,n)=>units.get(`${t}-${f}-${n}`)
+function count(t,f){const c={open:0,booked:0,taken:0};for(const [k,v] of units){const [a,b]=k.split('-');if((!t||a===t)&&(!f||+b===+f))c[v]++}return c}
+// a floor or a tower takes the colour of the best thing in it
+function state(k,view=S.view){if(!on)return null;if(view==='floor')return of(S.tower,S.floor,k);if(view!=='tower')return null;const c=count(S.tower,k);return ['open','booked','taken'].find(s=>c[s]&&!hidden.has(s))}
+const tint=(k,view)=>{const s=state(k,view);return s&&!hidden.has(s)?` data-s="${s}"`:''}
+function says(k,view=S.view){if(!on)return '';if(view==='floor')return WORD[of(S.tower,S.floor,k)]||'';const c=view==='tower'?count(S.tower,k):view==='estate'&&/^[AB]$/.test(k)?count(k):null;return c?`${c.open} of ${c.open+c.booked+c.taken} open to book`:''}
+function legend(){const box=$('#key'),v=S.view;box.hidden=!on||v==='place'||v==='room';if(box.hidden)return
+ const c=v==='estate'?count():v==='tower'?count(S.tower):v==='floor'?count(S.tower,S.floor):null,one=v==='flat'&&of(S.tower,S.floor,S.flat)
+ box.innerHTML=(c?Object.keys(WORD).map(s=>`<button type="button" data-s="${s}" aria-pressed="${!hidden.has(s)}"><i></i><span>${WORD[s].replace(' to book','<u> to book</u>')}</span> <b>${c[s]}</b></button>`).join(''):one?`<p data-s="${one}"><i></i>${WORD[one]}</p>`:'<p>Please ask us about this flat</p>')+(SAMPLE?'<em>Sample data, not real bookings</em>':'')}
+const recolour=()=>{panel();if(!stage.classList.contains('moving'))marks()}
+$('#key').addEventListener('click',e=>{const s=e.target.closest('button')?.dataset.s;if(!s)return;hidden.has(s)?hidden.delete(s):hidden.add(s);recolour();$(`#key [data-s="${s}"]`).focus({preventScroll:true})})
+$('#avail').onclick=()=>{on=!on;$('#avail').setAttribute('aria-checked',on);recolour()}
+async function units_(){try{const r=await fetch(list,{cache:'no-store'});if(!r.ok)throw 0;const [h,...l]=(await r.text()).replace(/^\uFEFF/,'').trim().split(/\r?\n/).map(x=>x.split(',').map(y=>y.replace(/"/g,'').trim())),at=['tower','floor','flat','status'].map(n=>h.findIndex(x=>x.toLowerCase()===n));if(at.includes(-1))throw 0
+  const m=new Map;for(const x of l){const [t,f,n,s]=at.map(i=>x[i]||''),v=SAME[s.toLowerCase()];if(v&&/^[AB]$/i.test(t)&&+f>=1&&+f<=33&&+n>=1&&+n<=6)m.set(`${t.toUpperCase()}-${+f}-${+n}`,v)}
+  if(!m.size)throw 0;const same=m.size===units.size&&[...m].every(([k,v])=>units.get(k)===v);units=m;$('#avail').hidden=false;if(on&&!same)recolour()}catch{}}
+if(list){units_();setInterval(()=>{if(!document.hidden)units_()},180000)}
+
+// ---------- full screen: the panel slides away and the photo takes its place
+function full(v,key){const b=document.body,w=$('#full');clearTimeout(full.t);full.on=v;w.setAttribute('aria-expanded',!v);w.querySelector('span').textContent=v?'Show menu':'Full screen'
+ const fit=()=>{size();if(!stage.classList.contains('moving'))marks();dispatchEvent(new Event('resize'))}
+ if(v){b.classList.add('wide');b.offsetWidth;b.classList.add('away');fit()}
+ else{b.classList.remove('away');full.t=setTimeout(()=>{b.classList.remove('wide');fit()},calm?0:300)}}
+$('#full').onclick=()=>full(!full.on)
+
 // ---------- panel
 const row=(k,a,b,cur)=>`<li><button type="button" data-k="${k}"${cur?' aria-current="true"':''}>${a}<span>${b}</span></button></li>`
 const stepper=()=>`<div><h2>Floor</h2><div class="step"><button type="button" data-step="-1" aria-label="One floor down"${S.floor<2?' disabled':''}>−</button><output>${S.floor} of 33</output><button type="button" data-step="1" aria-label="One floor up"${S.floor>32?' disabled':''}>+</button></div></div>`
-const flats=()=>`<div><h2>Flat</h2><div class="grid three">${[1,2,3,4,5,6].map(n=>`<button type="button" class="key" data-flat="${n}" aria-label="Flat ${n}"${S.view!=='floor'&&n===S.flat?' aria-current="true"':''}><span>${n}</span></button>`).join('')}</div></div>`
+const flats=()=>`<div><h2>Flat</h2><div class="grid three">${[1,2,3,4,5,6].map(n=>`<button type="button" class="key" data-flat="${n}" aria-label="Flat ${n}${on&&of(S.tower,S.floor,n)?', '+WORD[of(S.tower,S.floor,n)]:''}"${tint(n,'floor')}${S.view!=='floor'&&n===S.flat?' aria-current="true"':''}><span>${n}</span></button>`).join('')}</div></div>`
 const gardens=()=>places().length?`<div><h2>Club house and gardens</h2><ul class="rows">${places().map(k=>row(k,PLACES[k].n,PLACES[k].at,S.view==='place'&&k===S.place)).join('')}</ul></div>`:''
 function panel(){
+ legend()
  const F=FLATS[S.tower+S.flat],crumb=[];for(let s=S;s;s=up(s))crumb.unshift(s);const label=s=>({estate:'Estate',place:PLACES[s.place]?.n,tower:'Tower '+s.tower,floor:'Floor '+s.floor,flat:'Flat '+s.flat,room:NAME[s.room]})[s.view]
  $('#path').innerHTML=crumb.map((s,i)=>i<crumb.length-1?`<button type="button" data-up="${hash(s)}">${label(s)}</button><span aria-hidden="true">/</span>`:`<b aria-current="page">${label(s)}</b>`).join('')
  $('#name').textContent=S.view==='estate'?'Explore Palma':label(S);const b=before(S);$('#back').hidden=!b;if(b)$('#back span').textContent=label(b)
  let t='',f='',m=''
  if(S.view==='estate'){t='Choose a tower to see its homes, or look around the club house and gardens. Each tower has 33 floors with six homes on every floor.';m=`<div class="grid two">${['A','B'].map(k=>`<button type="button" class="key" data-k="${k}"><span>Tower ${k}</span></button>`).join('')}</div>`+gardens()}
  if(S.view==='place'){const q=PLACES[S.place];t=q.t;f=(q.f||[]).map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');m=(q.plan?'<p class="note">Our impression, drawn from the master plan. The brochure has no picture of this place.</p>':'')+(q.l?`<div><h2>Inside</h2><ul class="inside">${q.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'')+gardens()}
- if(S.view==='tower'){t=S.tower==='A'?'Larger homes with a study or a long living room, from 1,443 to 1,568 sft of carpet area.':'Compact three-bedroom homes with about 1,166 sft of carpet area.';m=`<div><h2>Choose a floor</h2><div class="grid floors">${Array.from({length:33},(_,i)=>`<button type="button" class="key" data-k="${33-i}" aria-label="Floor ${33-i}">${33-i}</button>`).join('')}</div></div>`}
+ if(S.view==='tower'){t=S.tower==='A'?'Larger homes with a study or a long living room, from 1,443 to 1,568 sft of carpet area.':'Compact three-bedroom homes with about 1,166 sft of carpet area.';m=`<div><h2>Choose a floor</h2><div class="grid floors">${Array.from({length:33},(_,i)=>`<button type="button" class="key" data-k="${33-i}" aria-label="Floor ${33-i}${on?`, ${says(33-i,'tower')}`:''}"${tint(33-i,'tower')}>${33-i}</button>`).join('')}</div></div>`}
  if(S.view==='floor'){t='The storeys above are lifted away so you can see all six homes.';m=stepper()+flats()+`<p class="note">Every floor has the same layout. The picture shows the view from floor 12.</p>`}
  if(S.view==='flat'){t=S.tower==='B'?'Three bedrooms around an open living and dining room. Choose a room to step inside.':S.flat>3?'Three bedrooms and a study. Choose a room to step inside.':'Three bedrooms, a drawing room and a long living room. Choose a room to step inside.'
-  f=[['Facing',F.facing],['RERA carpet area',sft(F.carpet)],['Balconies',sft(F.balcony)],['Saleable area',sft(F.saleable)]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')
+  f=[...(on&&of(S.tower,S.floor,S.flat)?[[SAMPLE?'Availability (sample)':'Availability',WORD[of(S.tower,S.floor,S.flat)]]]:[]),['Facing',F.facing],['RERA carpet area',sft(F.carpet)],['Balconies',sft(F.balcony)],['Saleable area',sft(F.saleable)]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')
   m='<button type="button" class="btn" data-plan>View the floor plan</button>'+`<div><h2>Step inside</h2><ul class="rows">${rooms(S).filter(r=>SLUG[r.n]).map(r=>row(SLUG[r.n],r.n,r.d)).join('')}</ul></div>`+(home(S).own?'':'<p class="note">Homes with the same layout share these room pictures, so the view outside may differ.</p>')+flats()+stepper()}
  if(S.view==='room'){const r=rooms(S).find(r=>SLUG[r.n]===S.room);t=INTRO[photo(S)]||INTRO[home(S).set][S.room];f=`<div><span>Size</span><b>${r.d}</b></div>`;m=`<div><h2>Go to</h2><ul class="rows">${rooms(S).filter(r=>SLUG[r.n]).map(r=>row(SLUG[r.n],r.n,r.d,SLUG[r.n]===S.room)).join('')}</ul></div><button type="button" class="btn line" data-plan>View the floor plan</button>`}
  $('#text').textContent=t;$('#facts').innerHTML=f;$('#menu').innerHTML=m;$('#body').scrollTop=0;document.title=(S.view==='estate'?'':crumb.slice(1).map(label).join(', ')+' | ')+'Myscape Palma'}
 $('#menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const key=e.detail===0
- if('plan' in b.dataset)return plan();if(b.dataset.step){S={...S,floor:clamp(S.floor+ +b.dataset.step,1,33)};history.replaceState(null,'',hash(S));const o=b.dataset.step;panel();($(`[data-step="${o}"]:not(:disabled)`)||$('[data-step]:not(:disabled)')).focus({preventScroll:true});return}
+ if('plan' in b.dataset)return plan();if(b.dataset.step){S={...S,floor:clamp(S.floor+ +b.dataset.step,1,33)};history.replaceState(null,'',hash(S));const o=b.dataset.step;panel();if(on)marks();($(`[data-step="${o}"]:not(:disabled)`)||$('[data-step]:not(:disabled)')).focus({preventScroll:true});return}
  if(b.dataset.flat){if(S.view==='floor'||+b.dataset.flat!==S.flat)go({...S,view:'flat',flat:+b.dataset.flat,room:null},{key});return}
  const k=b.dataset.k;if(S.view==='room'){if(k!==S.room)go({...S,room:k},{key})}else pick(k,key)})
-for(const ev of ['pointerover','focusin'])$('#menu').addEventListener(ev,e=>{const b=e.target.closest('button');light(b?.dataset.k??b?.dataset.flat??null);if(b&&!calm&&!stage.classList.contains('moving')){clearTimeout(ahead.t);ahead.t=setTimeout(()=>{if(!stage.classList.contains('moving'))ahead(b.dataset.k,b.dataset.flat)},90)}})
+for(const ev of ['pointerover','focusin'])$('#menu').addEventListener(ev,e=>{const b=e.target.closest('button');light(b?.dataset.k??b?.dataset.flat??null);if(b&&!calm&&!stage.classList.contains('moving')){clearTimeout(ahead.t);const at=hash(S);ahead.t=setTimeout(()=>{if(b.isConnected&&hash(S)===at&&!stage.classList.contains('moving'))ahead(b.dataset.k,b.dataset.flat)},90)}})
 $('#menu').addEventListener('pointerleave',()=>light(null))
 pins.addEventListener('focusin',e=>light(e.target.dataset.k))
 $('#path').addEventListener('click',e=>{const h=e.target.closest('[data-up]')?.dataset.up;if(h)go(parse(h),{key:e.detail===0})})

@@ -8,7 +8,7 @@ h1,h2,p,figure,ol,ul,fieldset{margin:0;padding:0;border:0}ol,ul{list-style:none}
 svg path{vector-effect:non-scaling-stroke}
 
 #stage{position:relative;overflow:hidden;background:var(--night)}#pan{position:absolute;inset:0;overflow:hidden}
-#world{position:absolute;transform-origin:0 0;transition:transform 1s cubic-bezier(.3,0,.2,1)}
+#world{position:absolute;top:0;transform-origin:0 0;transition:transform 1s cubic-bezier(.3,0,.2,1),translate 1s cubic-bezier(.3,0,.2,1)}
 #world img,#world video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;pointer-events:none}
 #next,#world video{opacity:0}#next{transition:opacity .45s}#next.on{opacity:1}#world video.on{opacity:1}#world video.off{opacity:0;transition:opacity .3s}
 .grade-day{filter:brightness(1.12) saturate(.72)}.grade-night{filter:brightness(.52) saturate(.8) hue-rotate(-8deg)}

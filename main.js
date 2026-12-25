@@ -78,8 +78,10 @@ function curtain(){for(const v of [va,vb])if(v.classList.contains('on')){const s
 // ---------- layout: the 16:9 photo covers the stage, or slides sideways on upright screens
 let focus=.5
 const FOCUS={estate:.52,towerA:.5,towerB:.49,floorA:.55,floorB:.52}
-function size(){const w=pan.clientWidth,h=pan.clientHeight,k=Math.max(w/16,h/9),W=k*16,H=k*9;world.style.width=W+'px';world.style.height=H+'px';world.style.left=(upright.matches?0:(w-W)/2)+'px';world.style.top=(h-H)/2+'px';aim(photo(S),false)}
-function aim(p,smooth=true){focus=FOCUS[p]??.5;if(upright.matches)pan.scrollTo({left:world.clientWidth*focus-pan.clientWidth/2,behavior:smooth&&!calm?'smooth':'instant'});else pan.scrollLeft=0}
+const RISE={estate:0,towerA:.3,towerB:.3},over=p=>Math.max(0,world.clientHeight-pan.clientHeight)*(RISE[p]??.5) // wide windows trim the photo: how much of that comes off the top
+function size(){const w=pan.clientWidth,h=pan.clientHeight,k=Math.max(w/16,h/9),W=k*16,H=k*9;world.style.width=W+'px';world.style.height=H+'px';world.style.left=(upright.matches?0:(w-W)/2)+'px';aim(photo(S),false)}
+function aim(p,smooth=true){focus=FOCUS[p]??.5;if(!smooth)world.style.transition='none';world.style.translate=`0 ${-over(p)}px`;if(!smooth){world.offsetWidth;world.style.transition=''}
+ if(upright.matches)pan.scrollTo({left:world.clientWidth*focus-pan.clientWidth/2,behavior:smooth&&!calm?'smooth':'instant'});else pan.scrollLeft=0}
 function zoom(c,k){const W=world.clientWidth,H=world.clientHeight,x=c?c[0]/1000*W:0,y=c?c[1]/1000*H:0;if(!c){world.style.transform='';return}
  const vx=upright.matches?pan.scrollLeft+pan.clientWidth/2:W/2,vy=H/2,tx=clamp(vx-x*k,W-W*k,0),ty=clamp(vy-y*k,H-H*k,0);world.style.transform=`translate(${tx}px,${ty}px) scale(${k})`}
 const mid=p=>p.reduce((a,b)=>[a[0]+b[0]/p.length,a[1]+b[1]/p.length],[0,0])
@@ -120,13 +122,13 @@ function marks(){let l=[],cls='';pins.innerHTML=''
  if(S.view==='place')for(const [k,x,y] of PLACES[S.place].ways||[])if(place(k)&&inside(x))pin(x,y,PLACES[k].n,k,true)
  if(S.view==='floor')for(const [n,p] of Object.entries(SHAPES['floor'+S.tower])){const c=mid(p);pin(c[0],c[1],n,n)}
  if(S.view==='room')for(const [r,x,y] of DOORS[photo(S)]||[])pin(x,y,NAME[r],r,true)
- if(S.view==='room')part()}
+ if(S.view!=='floor')part()}
 function part(){ // labels that land on each other, or on the back button, move to the nearest free height
- const H=world.clientHeight,cut=Math.max(0,(H-pan.clientHeight)/2),up=upright.matches,o=world.getBoundingClientRect(),q=$('#back').getBoundingClientRect(),gap=8,free=[],w=$('#full').getBoundingClientRect()
+ const H=world.clientHeight,cut=over(photo(S)),low=H-pan.clientHeight-cut,top=pan.getBoundingClientRect().top-cut,up=upright.matches,o=world.getBoundingClientRect(),q=$('#back').getBoundingClientRect(),gap=8,free=[],w=$('#full').getBoundingClientRect()
  const box=(b,y)=>{const x=parseFloat(b.style.left),w=b.offsetWidth/2,h=b.offsetHeight/2;return [x-w,y-h,x+w,y+h]},hit=(a,b)=>a[0]<b[2]+gap&&b[0]<a[2]+gap&&a[1]<b[3]+gap&&b[1]<a[3]+gap
- if(!up)for(const e of [q,w])free.push([e.left-o.left,e.top-o.top,e.right-o.left,e.bottom-o.top])
- for(const b of [...pins.children].sort((a,b)=>a.offsetTop-b.offsetTop)){const h=b.offsetHeight/2+10,y=clamp(parseFloat(b.style.top)/100*H,cut+h,H-cut-h);let to=y
-  for(let i=0;i<=H;i+=4){const c=[y+i,y-i].find(v=>v>=cut+h&&v<=H-cut-h&&!free.some(f=>hit(box(b,v),f)));if(c!==undefined){to=c;break}}
+ if(!up)for(const e of [q,w])free.push([e.left-o.left,e.top-top,e.right-o.left,e.bottom-top])
+ for(const b of [...pins.children].sort((a,b)=>a.offsetTop-b.offsetTop)){const h=b.offsetHeight/2+10,y=clamp(parseFloat(b.style.top)/100*H,cut+h,H-low-h);let to=y
+  for(let i=0;i<=H;i+=4){const c=[y+i,y-i].find(v=>v>=cut+h&&v<=H-low-h&&!free.some(f=>hit(box(b,v),f)));if(c!==undefined){to=c;break}}
   b.style.top=to+'px';free.push(box(b,to))}}
 const inside=x=>upright.matches||Math.abs(x/1000-.5)*world.clientWidth<pan.clientWidth/2 // is this part of the photo in the frame?
 function pin(x,y,label,k,arrow){const b=document.createElement('button');b.type='button';b.className='pin';b.dataset.k=k;b.style.left=x/10+'%';b.style.top=y/10+'%';b.innerHTML=(arrow?ARROW:'')+`<span>${label}</span>`;if(!arrow){b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.style.paddingLeft='14px'}pins.append(b)
